@@ -1,5 +1,9 @@
 # dep-time-machine ⏳
 
+[![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-green)](https://github.com/joe10897/dep-time-machine)
+
 **Run the same Python snippet under different dependency versions — and see exactly what changed.**
 
 Ever upgraded a library and wondered *"did this used to behave differently?"* dep-time-machine answers that in seconds: it spins up an isolated venv per era, installs that era's pinned dependencies, runs your snippet in each one, and shows you a side-by-side diff of stdout, stderr, and exit codes.
@@ -54,7 +58,7 @@ deptime run --snippet examples/demo_api.py --eras examples/eras.json
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
 
 ```bash
-git clone https://github.com/yourname/dep-time-machine
+git clone https://github.com/joe10897/dep-time-machine
 cd dep-time-machine
 pip install -e .
 ```
@@ -63,6 +67,8 @@ pip install -e .
 > `python3 -m venv .venv && .venv/bin/pip install -e .`
 
 Or run without installing: `PYTHONPATH=src python -m deptime …`
+
+If this saves you a debugging session, please star the repo — it helps other developers find it.
 
 ## Usage
 
