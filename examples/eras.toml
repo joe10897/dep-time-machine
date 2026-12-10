@@ -1,0 +1,14 @@
+[[eras]]
+name = "2021"
+label = "pydantic v1"
+packages = ["pydantic==1.10.13"]
+
+[[eras]]
+name = "2024"
+label = "pydantic v2"
+packages = ["pydantic==2.11.0"]
+
+[[eras]]
+name = "2026"
+label = "pydantic v2.14"
+packages = ["pydantic==2.14.4"]
