@@ -53,6 +53,14 @@ deptime run --snippet examples/demo_api.py --eras examples/eras.json
 
 `examples/demo_api.py` tries `.dict()` / `.model_dump()` / `.json()` / `.model_dump_json()` / `.schema()` / `.model_json_schema()` on the same model. In 2021, `model_dump()` and `model_dump_json()` are `AttributeError`; in 2024 and 2026 they work, while the old `.dict()` / `.json()` / `.schema()` calls still work but print deprecation warnings to stderr. Full output in [`examples/sample-report-api.md`](examples/sample-report-api.md).
 
+### Third demo: BaseSettings moved out of pydantic
+
+```bash
+deptime run --snippet examples/demo_settings.py --eras examples/eras_settings.json
+```
+
+`examples/demo_settings.py` tries `from pydantic import BaseSettings` and `from pydantic_settings import BaseSettings`, then loads `APP_APP_NAME` / `APP_DEBUG` from the environment with whichever import works. In 2021, the pydantic import works and `pydantic-settings` isn't installed; in 2024 (pydantic 2.11.0 + pydantic-settings 2.5.2) and 2026 (pydantic 2.14.4 + pydantic-settings 2.13.0), the pydantic import raises `PydanticImportError` ("`BaseSettings` has been moved to the `pydantic-settings` package") while the `pydantic_settings` import works — and the env-var values (`from-env`, `True`) come through identically in all three eras. Full output in [`examples/sample-report-settings.md`](examples/sample-report-settings.md).
+
 ## Install
 
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
@@ -132,10 +140,13 @@ dep-time-machine/
 ├── examples/
 │   ├── demo.py      # pydantic v1 vs v2 vs v2.14 validation errors
 │   ├── demo_api.py  # pydantic v1 vs v2 API renames (.dict() → .model_dump(), etc.)
+│   ├── demo_settings.py  # BaseSettings: in pydantic v1, in pydantic-settings in v2
 │   ├── eras.json    # demo eras (JSON, 3 eras)
 │   ├── eras.toml    # demo eras (TOML, 3 eras)
+│   ├── eras_settings.json  # settings demo eras (adds pydantic-settings in v2)
 │   ├── sample-report.md
-│   └── sample-report-api.md
+│   ├── sample-report-api.md
+│   └── sample-report-settings.md
 └── tests/test_smoke.py
 ```
 

@@ -1,0 +1,1 @@
+{"eras":[{"label":"pydantic v1","name":"2021","packages":["pydantic==1.10.13"]},{"label":"pydantic v2","name":"2024","packages":["pydantic==2.11.0","pydantic-settings==2.5.2"]},{"label":"pydantic v2.14","name":"2026","packages":["pydantic==2.14.4","pydantic-settings==2.13.0"]}]}
