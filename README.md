@@ -61,6 +61,16 @@ deptime run --snippet examples/demo_settings.py --eras examples/eras_settings.js
 
 `examples/demo_settings.py` tries `from pydantic import BaseSettings` and `from pydantic_settings import BaseSettings`, then loads `APP_APP_NAME` / `APP_DEBUG` from the environment with whichever import works. In 2021, the pydantic import works and `pydantic-settings` isn't installed; in 2024 (pydantic 2.11.0 + pydantic-settings 2.5.2) and 2026 (pydantic 2.14.4 + pydantic-settings 2.13.0), the pydantic import raises `PydanticImportError` ("`BaseSettings` has been moved to the `pydantic-settings` package") while the `pydantic_settings` import works — and the env-var values (`from-env`, `True`) come through identically in all three eras. Full output in [`examples/sample-report-settings.md`](examples/sample-report-settings.md).
 
+### Fourth demo: validators, config, and orm_mode
+
+```bash
+deptime run --snippet examples/demo_migration.py --eras examples/eras.json
+```
+
+`examples/demo_migration.py` tries the v1 style (`@validator`, `class Config` with `orm_mode = True`, `User.from_orm(...)`) and the v2 style (`@field_validator`, `model_config = ConfigDict(from_attributes=True)`, `User.model_validate(...)`) on the same model. In 2021 the v1 style works and the v2 style cannot even import `field_validator`. In 2024 and 2026 the v2 style works, while the v1 style warns on stderr (`@validator` deprecated, `orm_mode` renamed to `from_attributes`, `from_orm` deprecated) and then fails with `PydanticUserError: You must set the config attribute 'from_attributes=True' to use from_orm` — `orm_mode = True` alone no longer gets you there. The 2026 era also adds a class-based-config deprecation warning that 2024 does not print. Full output in [`examples/sample-report-migration.md`](examples/sample-report-migration.md).
+
+Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automatically; dep-time-machine is the check before and after — run the same snippet under both eras and diff stdout, stderr, and exit codes to see what the rewrite actually changed.
+
 ## Install
 
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
@@ -141,12 +151,14 @@ dep-time-machine/
 │   ├── demo.py      # pydantic v1 vs v2 vs v2.14 validation errors
 │   ├── demo_api.py  # pydantic v1 vs v2 API renames (.dict() → .model_dump(), etc.)
 │   ├── demo_settings.py  # BaseSettings: in pydantic v1, in pydantic-settings in v2
+│   ├── demo_migration.py  # @validator/orm_mode (v1) vs @field_validator/from_attributes (v2)
 │   ├── eras.json    # demo eras (JSON, 3 eras)
 │   ├── eras.toml    # demo eras (TOML, 3 eras)
 │   ├── eras_settings.json  # settings demo eras (adds pydantic-settings in v2)
 │   ├── sample-report.md
 │   ├── sample-report-api.md
-│   └── sample-report-settings.md
+│   ├── sample-report-settings.md
+│   └── sample-report-migration.md
 └── tests/test_smoke.py
 ```
 
