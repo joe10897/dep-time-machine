@@ -55,6 +55,8 @@ access for pip installs inside the era venvs.
 3. Run it. Useful flags:
    - `--normalize` — ignore paths, addresses, timestamps, and doc-link
      version numbers when diffing
+   - `--html report.html` — shareable single-file HTML report (era cards,
+     warnings, coloured diffs); good for attaching to a PR
    - `--fail-on-diff` — exit 1 if behaviour drifts (CI gate; combine
      with `--normalize`)
    - `--report out.md` / `--json out.json` — save the full report

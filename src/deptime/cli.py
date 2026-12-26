@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .diffing import diff_section, has_drift, render_text, summary_table, warnings_summary, write_report
+from .htmlreport import write_html_report
 from .runner import load_eras, run_all
 
 
@@ -29,6 +30,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     run.add_argument("--report", help="Also write a Markdown report to this path.")
     run.add_argument("--json", dest="json_out", help="Also write raw results (JSON) to this path.")
+    run.add_argument("--html", dest="html_out", help="Also write a standalone HTML report to this path.")
     run.add_argument("--keep-venvs", action="store_true", help="Keep the per-era venvs (debugging).")
     run.add_argument(
         "--normalize",
@@ -75,6 +77,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.report:
         path = write_report(results, args.report, args.snippet, args.eras, normalize=args.normalize)
         print(f"\nReport written to {path}")
+    if args.html_out:
+        path = write_html_report(results, args.html_out, args.snippet, args.eras, normalize=args.normalize)
+        print(f"HTML report written to {path}")
     if args.json_out:
         out = Path(args.json_out)
         out.parent.mkdir(parents=True, exist_ok=True)

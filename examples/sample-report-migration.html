@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dep-time-machine report — demo_migration.py</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e6e9f5;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+nav { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.92);
+  backdrop-filter: blur(8px); border-bottom: 1px solid #26305a;
+  padding: 10px 24px; display: flex; gap: 18px; font-size: 13.5px; }
+nav a { color: #9aa3c0; text-decoration: none; font-weight: 600; }
+nav a:hover { color: #fff; }
+nav .brand { color: #fff; font-weight: 800; margin-right: auto; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+.kpi { background: #141a30; border: 1px solid #26305a; border-radius: 12px; padding: 12px 16px; }
+.kpi .n { font-size: 26px; font-weight: 800; }
+.kpi .l { color: #9aa3c0; font-size: 12.5px; margin-top: 2px; }
+.kpi.alert .n { color: #ffd9a8; } .kpi.ok .n { color: #7ee2a8; }
+h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.5px; }
+h2 { font-size: 19px; margin: 36px 0 14px; }
+.sub { color: #9aa3c0; font-size: 14px; margin: 0 0 22px; }
+.sub code { color: #c9d2f2; }
+.verdict { border-radius: 12px; padding: 14px 18px; font-size: 15px; font-weight: 600; }
+.verdict.drift { background: #3a2410; border: 1px solid #b97a2a; color: #ffd9a8; }
+.verdict.clean { background: #0f2e1d; border: 1px solid #2a9d5c; color: #a8f0c6; }
+.verdict.failed { background: #3a1016; border: 1px solid #b93a4a; color: #ffb8c2; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.card { background: #141a30; border: 1px solid #26305a; border-radius: 14px; padding: 16px 18px; }
+.card .era { font-size: 22px; font-weight: 700; }
+.card .pin { color: #9aa3c0; font-size: 13px; margin: 4px 0 12px; word-break: break-all; }
+.card .row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; color: #c9d2f2; }
+.card .row b { color: #fff; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 700; }
+.badge.new { background: #b97a2a; color: #14100a; }
+.badge.gone { background: #2a9d5c; color: #08130d; }
+.badge.fail { background: #b93a4a; color: #fff; }
+ul.warn { list-style: none; padding: 0; margin: 0; }
+ul.warn li { background: #141a30; border: 1px solid #26305a; border-radius: 10px;
+  padding: 10px 14px; margin: 8px 0; font-size: 13.5px; }
+ul.warn .cat { color: #ffd9a8; font-weight: 700; }
+pre { background: #0d1328; border: 1px solid #26305a; border-radius: 12px; padding: 14px 16px;
+  overflow-x: auto; font-size: 13px; line-height: 1.55;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre .add { color: #7ee2a8; } pre .del { color: #ff9aa8; }
+pre .hdr { color: #8fa2e0; font-weight: 700; } pre .meta { color: #9aa3c0; }
+.diff-head { font-size: 14px; font-weight: 700; margin: 22px 0 8px; color: #c9d2f2; }
+.identical { color: #7ee2a8; font-size: 14px; margin: 10px 0; }
+.skipped { color: #ffb8c2; font-size: 14px; margin: 10px 0; }
+details { margin: 10px 0; } summary { cursor: pointer; color: #c9d2f2; font-size: 14px; font-weight: 600; }
+footer { color: #6b7494; font-size: 12.5px; margin-top: 48px; }
+footer a { color: #8fa2e0; }
+.timeline { display: flex; align-items: center; gap: 0; margin: 20px 4px 4px; }
+.timeline .node { text-align: center; min-width: 74px; }
+.timeline .dot { width: 16px; height: 16px; border-radius: 50%; margin: 0 auto;
+  background: #2a9d5c; border: 3px solid #0b1020; box-shadow: 0 0 0 2px #2a9d5c; }
+.timeline .node.warn .dot { background: #b97a2a; box-shadow: 0 0 0 2px #b97a2a; }
+.timeline .node.fail .dot { background: #b93a4a; box-shadow: 0 0 0 2px #b93a4a; }
+.timeline .yr { font-weight: 800; margin-top: 6px; }
+.timeline .pin2 { color: #9aa3c0; font-size: 11.5px; }
+.timeline .link { flex: 1; height: 3px; background: #26305a; border-radius: 2px; position: relative; }
+.timeline .link.drift { background: #b97a2a; }
+.timeline .link span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: #ffd9a8; white-space: nowrap; font-weight: 700; }
+.wbar { height: 8px; background: #26305a; border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
+.wbar i { display: block; height: 100%; background: #b97a2a; border-radius: 4px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
+.toolbar button { background: #141a30; color: #c9d2f2; border: 1px solid #26305a;
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.toolbar button:hover, .toolbar button.on { background: #26305a; color: #fff; }
+table.sbs { width: 100%; border-collapse: collapse; font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #0d1328; border: 1px solid #26305a; border-radius: 12px; overflow: hidden; }
+table.sbs td { padding: 3px 10px; vertical-align: top; width: 50%; white-space: pre-wrap; word-break: break-word; }
+table.sbs tr.del td:first-child { background: rgba(185,58,74,.16); color: #ff9aa8; }
+table.sbs tr.add td:last-child { background: rgba(42,157,92,.16); color: #7ee2a8; }
+table.sbs tr.chg td:first-child { background: rgba(185,58,74,.16); color: #ff9aa8; }
+table.sbs tr.chg td:last-child { background: rgba(42,157,92,.16); color: #7ee2a8; }
+body.light { background: #f4f6fc; color: #16203c; }
+body.light nav { background: rgba(244,246,252,.92); }
+body.light .card, body.light .kpi, body.light ul.warn li, body.light .toolbar button { background: #fff; }
+body.light pre, body.light table.sbs { background: #fff; }
+body.light .sub, body.light .card .pin, body.light .kpi .l { color: #5a6480; }
+body.light .card .row, body.light summary, body.light .diff-head { color: #33406b; }
+body.light .card .row b, body.light nav .brand { color: #16203c; }
+</style>
+</head>
+<body>
+<nav><span class="brand">dep-time-machine</span>
+<button id="btn-theme" style="background:none;border:0;color:#9aa3c0;font-weight:600;cursor:pointer">Light</button><a href="#eras">Eras</a><a href="#warnings">Warnings</a><a href="#diffs">Diffs</a><a href="#output">Output</a></nav>
+<main>
+<h1>dep-time-machine</h1>
+<p class="sub">Same code. Different dependency eras. Snippet <code>examples/demo_migration.py</code> · Eras <code>examples/eras.json</code></p>
+<div class="verdict drift">Behaviour drift detected between eras — see the diffs below.</div>
+<div class="timeline"><div class="node "><div class="dot"></div><div class="yr">2021 (pydantic v1)</div><div class="pin2">pydantic==1.10.13</div></div><div class="link drift"><span>drift</span></div><div class="node warn"><div class="dot"></div><div class="yr">2024 (pydantic v2)</div><div class="pin2">pydantic==2.11.0</div></div><div class="link drift"><span>drift</span></div><div class="node warn"><div class="dot"></div><div class="yr">2026 (pydantic v2.14)</div><div class="pin2">pydantic==2.14.4</div></div></div>
+<div class="kpis"><div class="kpi "><div class="n">3</div><div class="l">eras compared</div></div><div class="kpi alert"><div class="n">4</div><div class="l">streams changed</div></div><div class="kpi alert"><div class="n">4</div><div class="l">new warnings</div></div><div class="kpi ok"><div class="n">0</div><div class="l">exit-code changes</div></div></div>
+<h2>What changed</h2><ul class='warn'><li>stdout changed 2021 (pydantic v1) → 2024 (pydantic v2)</li><li>stderr changed 2021 (pydantic v1) → 2024 (pydantic v2)</li><li>New warning in 2024 (pydantic v2): PydanticDeprecatedSince20</li><li>New warning in 2024 (pydantic v2): PydanticDeprecatedSince20</li><li>New warning in 2024 (pydantic v2): PydanticDeprecatedSince20</li><li>New warning in 2024 (pydantic v2): UserWarning</li><li>stdout changed 2024 (pydantic v2) → 2026 (pydantic v2.14)</li><li>stderr changed 2024 (pydantic v2) → 2026 (pydantic v2.14)</li></ul>
+<h2 id="eras">Eras</h2>
+<div class="cards"><div class="card"><div class="era">2021 (pydantic v1)</div><div class="pin">pydantic==1.10.13</div><div class="row"><span>Exit code</span><b>0</b></div><div class="row"><span>Warnings</span><b>0</b></div><div class="row"><span>Stdout</span><b>3 lines</b></div><div class="row"><span>Stderr</span><b>0 lines</b></div><div class="row"><span>Time</span><b>0.1s</b></div></div><div class="card"><div class="era">2024 (pydantic v2)</div><div class="pin">pydantic==2.11.0</div><div class="row"><span>Exit code</span><b>0</b></div><div class="row"><span>Warnings</span><b>4</b></div><div class="row"><span>Stdout</span><b>3 lines</b></div><div class="row"><span>Stderr</span><b>9 lines</b></div><div class="row"><span>Time</span><b>0.22s</b></div></div><div class="card"><div class="era">2026 (pydantic v2.14)</div><div class="pin">pydantic==2.14.4</div><div class="row"><span>Exit code</span><b>0</b></div><div class="row"><span>Warnings</span><b>4</b></div><div class="row"><span>Stdout</span><b>3 lines</b></div><div class="row"><span>Stderr</span><b>9 lines</b></div><div class="row"><span>Time</span><b>0.21s</b></div></div></div>
+<h2 id="warnings">Warnings</h2><ul class='warn'><li><b>2021 (pydantic v1)</b>: no warnings</li><li><b>2024 (pydantic v2)</b>: 4 warning(s) (PydanticDeprecatedSince20 x3, UserWarning x1)</li><li><span class="cat">PydanticDeprecatedSince20</span> Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2....</li><li><span class="cat">PydanticDeprecatedSince20</span> Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migrat...</li><li><span class="cat">UserWarning</span> Valid config keys have changed in V2:</li><li><span class="cat">PydanticDeprecatedSince20</span> The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide ...</li><li><b>2026 (pydantic v2.14)</b>: 4 warning(s) (PydanticDeprecatedSince20 x3, UserWarning x1)</li><li><span class="cat">PydanticDeprecatedSince20</span> Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2....</li><li><span class="cat">PydanticDeprecatedSince20</span> Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migrat...</li><li><span class="cat">UserWarning</span> Valid config keys have changed in V2:</li><li><span class="cat">PydanticDeprecatedSince20</span> The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide ...</li><li><span class="badge new">NEW in 2024 (pydantic v2)</span> <span class="cat">PydanticDeprecatedSince20</span> Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 t</li><li><span class="badge new">NEW in 2024 (pydantic v2)</span> <span class="cat">PydanticDeprecatedSince20</span> Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at &lt;url&gt;</li><li><span class="badge new">NEW in 2024 (pydantic v2)</span> <span class="cat">PydanticDeprecatedSince20</span> The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at </li><li><span class="badge new">NEW in 2024 (pydantic v2)</span> <span class="cat">UserWarning</span> Valid config keys have changed in V2:</li></ul>
+<h2 id="diffs">Diffs (consecutive eras)</h2><div class="toolbar"><button id="btn-unified" class="on">Unified</button><button id="btn-sbs">Side by side</button></div><div class="diff-head">stdout: 2021 (pydantic v1) → 2024 (pydantic v2)</div><div class="view-unified"><pre><span class="hdr">--- 2021 (pydantic v1) stdout</span>
+<span class="hdr">+++ 2024 (pydantic v2) stdout</span>
+<span class="meta">@@ -1,3 +1,3 @@</span>
+<span class="del">-pydantic version: 1.10.13</span>
+<span class="del">-v1 style (@validator + Config.orm_mode + from_orm): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</span>
+<span class="del">-v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): ERROR ImportError: cannot import name &#x27;field_validator&#x27; from &#x27;pydantic&#x27; (/tmp/deptime-j_u1fggi/venv-2021/lib/python3.12/site-packages/pydantic/__init__.py)</span>
+<span class="add">+pydantic version: 2.11.0</span>
+<span class="add">+v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm</span>
+<span class="add">+v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</span></pre></div><div class="view-sbs" hidden><table class="sbs"><tr class="chg"><td>pydantic version: 1.10.13</td><td>pydantic version: 2.11.0</td></tr><tr class="chg"><td>v1 style (@validator + Config.orm_mode + from_orm): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</td><td>v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm</td></tr><tr class="chg"><td>v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): ERROR ImportError: cannot import name &#x27;field_validator&#x27; from &#x27;pydantic&#x27; (/tmp/deptime-j_u1fggi/venv-2021/lib/python3.12/site-packages/pydantic/__init__.py)</td><td>v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</td></tr></table></div><div class="diff-head">stderr: 2021 (pydantic v1) → 2024 (pydantic v2)</div><div class="view-unified"><pre><span class="hdr">--- 2021 (pydantic v1) stderr</span>
+<span class="hdr">+++ 2024 (pydantic v2) stderr</span>
+<span class="meta">@@ -0,0 +1,9 @@</span>
+<span class="add">+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="add">+  @validator(&quot;name&quot;)</span>
+<span class="add">+/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="add">+  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)</span>
+<span class="add">+/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:373: UserWarning: Valid config keys have changed in V2:</span>
+<span class="add">+* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;</span>
+<span class="add">+  warnings.warn(message, UserWarning)</span>
+<span class="add">+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="add">+  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))</span></pre></div><div class="view-sbs" hidden><table class="sbs"><tr class="add"><td></td><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td></tr><tr class="add"><td></td><td>  @validator(&quot;name&quot;)</td></tr><tr class="add"><td></td><td>/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td></tr><tr class="add"><td></td><td>  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)</td></tr><tr class="add"><td></td><td>/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:373: UserWarning: Valid config keys have changed in V2:</td></tr><tr class="add"><td></td><td>* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;</td></tr><tr class="add"><td></td><td>  warnings.warn(message, UserWarning)</td></tr><tr class="add"><td></td><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td></tr><tr class="add"><td></td><td>  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))</td></tr></table></div><div class="diff-head">stdout: 2024 (pydantic v2) → 2026 (pydantic v2.14)</div><div class="view-unified"><pre><span class="hdr">--- 2024 (pydantic v2) stdout</span>
+<span class="hdr">+++ 2026 (pydantic v2.14) stdout</span>
+<span class="meta">@@ -1,3 +1,3 @@</span>
+<span class="del">-pydantic version: 2.11.0</span>
+<span class="add">+pydantic version: 2.14.4</span>
+<span class="meta"> v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm</span>
+<span class="meta"> v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</span></pre></div><div class="view-sbs" hidden><table class="sbs"><tr class="chg"><td>pydantic version: 2.11.0</td><td>pydantic version: 2.14.4</td></tr><tr><td>v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm</td><td>v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm</td></tr><tr><td>v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</td><td>v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}</td></tr></table></div><div class="diff-head">stderr: 2024 (pydantic v2) → 2026 (pydantic v2.14)</div><div class="view-unified"><pre><span class="hdr">--- 2024 (pydantic v2) stderr</span>
+<span class="hdr">+++ 2026 (pydantic v2.14) stderr</span>
+<span class="meta">@@ -1,9 +1,9 @@</span>
+<span class="del">-/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="add">+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</span>
+<span class="meta">   @validator(&quot;name&quot;)</span>
+<span class="del">-/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="del">-  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)</span>
+<span class="del">-/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:373: UserWarning: Valid config keys have changed in V2:</span>
+<span class="add">+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:44: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</span>
+<span class="add">+  class User(BaseModel):</span>
+<span class="add">+/tmp/deptime-4qqiqvhi/venv-2026/lib/python3.12/site-packages/pydantic/_internal/_config.py:408: UserWarning: Valid config keys have changed in V2:</span>
+<span class="meta"> * &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;</span>
+<span class="meta">   warnings.warn(message, UserWarning)</span>
+<span class="del">-/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</span>
+<span class="add">+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</span>
+<span class="meta">   user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))</span></pre></div><div class="view-sbs" hidden><table class="sbs"><tr class="chg"><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</td></tr><tr><td>  @validator(&quot;name&quot;)</td><td>  @validator(&quot;name&quot;)</td></tr><tr class="chg"><td>/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:44: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</td></tr><tr class="chg"><td>  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)</td><td>  class User(BaseModel):</td></tr><tr class="chg"><td>/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:373: UserWarning: Valid config keys have changed in V2:</td><td>/tmp/deptime-4qqiqvhi/venv-2026/lib/python3.12/site-packages/pydantic/_internal/_config.py:408: UserWarning: Valid config keys have changed in V2:</td></tr><tr><td>* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;</td><td>* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;</td></tr><tr><td>  warnings.warn(message, UserWarning)</td><td>  warnings.warn(message, UserWarning)</td></tr><tr class="chg"><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/</td><td>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/</td></tr><tr><td>  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))</td><td>  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))</td></tr></table></div>
+<h2 id="output">Raw output per era</h2><details><summary>2021 (pydantic v1) stdout</summary><pre>pydantic version: 1.10.13
+v1 style (@validator + Config.orm_mode + from_orm): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}
+v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): ERROR ImportError: cannot import name &#x27;field_validator&#x27; from &#x27;pydantic&#x27; (/tmp/deptime-j_u1fggi/venv-2021/lib/python3.12/site-packages/pydantic/__init__.py)
+</pre></details><details><summary>2024 (pydantic v2) stdout</summary><pre>pydantic version: 2.11.0
+v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm
+v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}
+</pre></details><details><summary>2024 (pydantic v2) stderr</summary><pre>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+  @validator(&quot;name&quot;)
+/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:323: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+  warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+/tmp/deptime-gbbb1a6i/venv-2024/lib/python3.12/site-packages/pydantic/_internal/_config.py:373: UserWarning: Valid config keys have changed in V2:
+* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;
+  warnings.warn(message, UserWarning)
+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.11/migration/
+  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))
+</pre></details><details><summary>2026 (pydantic v2.14) stdout</summary><pre>pydantic version: 2.14.4
+v1 style (@validator + Config.orm_mode + from_orm): ERROR PydanticUserError: You must set the config attribute `from_attributes=True` to use from_orm
+v2 style (@field_validator + ConfigDict(from_attributes=True) + model_validate): OK {&#x27;name&#x27;: &#x27;Ada Lovelace&#x27;, &#x27;age&#x27;: 36}
+</pre></details><details><summary>2026 (pydantic v2.14) stderr</summary><pre>/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:48: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  @validator(&quot;name&quot;)
+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:44: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class User(BaseModel):
+/tmp/deptime-4qqiqvhi/venv-2026/lib/python3.12/site-packages/pydantic/_internal/_config.py:408: UserWarning: Valid config keys have changed in V2:
+* &#x27;orm_mode&#x27; has been renamed to &#x27;from_attributes&#x27;
+  warnings.warn(message, UserWarning)
+/home/hatch/workspace/proactivity/dep-time-machine/examples/demo_migration.py:55: PydanticDeprecatedSince20: The `from_orm` method is deprecated; set `model_config[&#x27;from_attributes&#x27;]=True` and use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  user = User.from_orm(Row(&quot;  ada lovelace &quot;, 36))
+</pre></details>
+<footer>Generated by <a href="https://pypi.org/project/dep-time-machine/">dep-time-machine</a> — actually executed, not guessed.</footer>
+<div class="toolbar"><button id="btn-copy">Copy: uvx dep-time-machine run …</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function setView(sbs){document.querySelectorAll('.view-unified').forEach(e=>e.hidden=sbs);
+ document.querySelectorAll('.view-sbs').forEach(e=>e.hidden=!sbs);
+ $('btn-unified').classList.toggle('on',!sbs);$('btn-sbs').classList.toggle('on',sbs);}
+if($('btn-sbs')){$('btn-sbs').onclick=()=>setView(true);$('btn-unified').onclick=()=>setView(false);}
+$('btn-theme').onclick=()=>{const l=document.body.classList.toggle('light');
+ $('btn-theme').textContent=l?'Dark':'Light';};
+$('btn-copy').onclick=async()=>{try{await navigator.clipboard.writeText(
+ 'uvx dep-time-machine run --snippet your_snippet.py --eras eras.json --html report.html');
+ $('btn-copy').textContent='Copied';}catch(e){$('btn-copy').textContent='Copy failed';}};
+</script>
+</body>
+</html>

@@ -197,6 +197,24 @@ def test_toml_fallback_for_python310():
     assert data == {"eras": [{"name": "2021", "label": "pydantic v1", "packages": ["pydantic==1.10.13"]}]}
 
 
+def test_html_report_escapes_and_colours():
+    from deptime.htmlreport import render_html
+    a = EraResult(era="2021" , packages_requested=["pydantic==1.10.13"],
+                  installed={"pydantic": "1.10.13"}, install_ok=True, install_error="",
+                  exit_code=0, stdout="hello <script>alert(1)</script>\n", stderr="", duration_s=0.1)
+    b = EraResult(era="2024" , packages_requested=["pydantic==2.11.0"],
+                  installed={"pydantic": "2.11.0"}, install_ok=True, install_error="",
+                  exit_code=0, stdout="hello world\n",
+                  stderr="x.py:1: UserWarning: something changed\n", duration_s=0.2)
+    page = render_html([a, b], "demo.py", "eras.json")
+    assert "<script>alert(1)</script>" not in page  # escaped, never raw
+    assert "&lt;script&gt;" in page
+    assert "Behaviour drift detected" in page
+    assert 'class="add"' in page and 'class="del"' in page
+    assert "NEW in 2024" in page and "UserWarning" in page
+    assert page.startswith("<!DOCTYPE html>")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
