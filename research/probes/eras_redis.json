@@ -1,0 +1,1 @@
+{"eras":[{"label":"redis 4.1","name":"2021","packages":["redis==4.1.0"]},{"label":"redis 5.2","name":"2024","packages":["redis==5.2.1"]},{"label":"redis 8.2","name":"2026","packages":["redis==8.2.1"]}]}

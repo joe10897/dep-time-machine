@@ -1,0 +1,36 @@
+name: dep-time-machine
+description: Run the same snippet under different dependency eras and fail CI on behavioral drift
+author: Simon (joe10897)
+branding:
+  icon: clock
+  color: orange
+inputs:
+  snippet:
+    description: Path to the Python snippet to run under each era
+    required: true
+  eras:
+    description: Path to the eras JSON/TOML file
+    required: true
+  fail-on-diff:
+    description: Fail the job when behavior drifts between eras
+    default: "true"
+  normalize:
+    description: Normalize paths, addresses, timestamps and doc-link versions before diffing
+    default: "true"
+  html-report:
+    description: Optional path to write the HTML dashboard report
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        pip install -q dep-time-machine
+        ARGS="--snippet ${{ inputs.snippet }} --eras ${{ inputs.eras }}"
+        if [ "${{ inputs.normalize }}" = "true" ]; then ARGS="$ARGS --normalize"; fi
+        if [ "${{ inputs.fail-on-diff }}" = "true" ]; then ARGS="$ARGS --fail-on-diff"; fi
+        if [ -n "${{ inputs.html-report }}" ]; then ARGS="$ARGS --html ${{ inputs.html-report }}"; fi
+        dep-time-machine run $ARGS

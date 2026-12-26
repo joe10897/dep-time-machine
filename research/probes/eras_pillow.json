@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "pillow 10.0 (earliest linux cp312; 2021 8.4.0 uninstallable on 3.12)", "packages": ["pillow==10.0.0"]},
+  {"name": "2024", "label": "pillow 11.0", "packages": ["pillow==11.0.0"]},
+  {"name": "2026", "label": "pillow 13.0", "packages": ["pillow==13.0.0"]}
+]}

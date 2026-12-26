@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "openai 0.11", "packages": ["openai==0.11.5"]},
+  {"name": "2024", "label": "openai 1.58", "packages": ["openai==1.58.1"]},
+  {"name": "2026", "label": "openai 3.76", "packages": ["openai==3.76.1"]}
+]}

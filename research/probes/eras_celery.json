@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "celery 5.2", "packages": ["celery==5.2.3"]},
+  {"name": "2024", "label": "celery 5.4", "packages": ["celery==5.4.0"]},
+  {"name": "2026", "label": "celery 5.7", "packages": ["celery==5.7.0"]}
+]}

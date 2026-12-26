@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2023", "label": "langchain-core 0.1 (first release year)", "packages": ["langchain-core==0.1.4"]},
+  {"name": "2024", "label": "langchain-core 0.3", "packages": ["langchain-core==0.3.28"]},
+  {"name": "2026", "label": "langchain-core 1.9", "packages": ["langchain-core==1.9.6"]}
+]}

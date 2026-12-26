@@ -1,0 +1,1 @@
+{"eras":[{"label":"django 4.0","name":"2021","packages":["django==4.0"]},{"label":"django 5.1","name":"2024","packages":["django==5.1.4"]},{"label":"django 6.1","name":"2026","packages":["django==6.1.4"]}]}
