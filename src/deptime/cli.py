@@ -8,13 +8,13 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .diffing import render_text, write_report
+from .diffing import diff_section, has_drift, render_text, summary_table, warnings_summary, write_report
 from .runner import load_eras, run_all
 
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="deptime",
+        prog="dep-time-machine",
         description="Run one Python snippet under different dependency eras and diff the behaviour.",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -30,7 +30,17 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--report", help="Also write a Markdown report to this path.")
     run.add_argument("--json", dest="json_out", help="Also write raw results (JSON) to this path.")
     run.add_argument("--keep-venvs", action="store_true", help="Keep the per-era venvs (debugging).")
-    run.add_argument("-q", "--quiet", action="store_true", help="Print only the summary table and diffs.")
+    run.add_argument(
+        "--normalize",
+        action="store_true",
+        help="Normalize paths, addresses, timestamps and doc-link versions before diffing.",
+    )
+    run.add_argument(
+        "--fail-on-diff",
+        action="store_true",
+        help="Exit 1 if behaviour drifts between eras (CI mode). Combine with --normalize to ignore noise.",
+    )
+    run.add_argument("-q", "--quiet", action="store_true", help="Print only the summary, warnings and diffs.")
     return p
 
 
@@ -53,27 +63,30 @@ def _cmd_run(args: argparse.Namespace) -> int:
     for r in failed:
         print(f"\n!! {r.era}: install failed\n{r.install_error}", file=sys.stderr)
 
-    text = render_text(results)
     if args.quiet:
-        # Summary table + diffs only: the first block and the diff block.
-        from .diffing import diff_section, summary_table
-
         print(summary_table(results))
-        print("\n## Diffs\n")
-        print(diff_section(results))
+        print("\n## Warnings\n")
+        print(warnings_summary(results))
+        print("## Diffs\n")
+        print(diff_section(results, normalize=args.normalize))
     else:
-        print(text)
+        print(render_text(results, normalize=args.normalize))
 
     if args.report:
-        path = write_report(results, args.report, args.snippet, args.eras)
+        path = write_report(results, args.report, args.snippet, args.eras, normalize=args.normalize)
         print(f"\nReport written to {path}")
     if args.json_out:
         out = Path(args.json_out)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps([r.to_dict() for r in results], indent=2))
+        out.write_text(
+            json.dumps([r.to_dict() for r in results], indent=2, ensure_ascii=False), encoding="utf-8"
+        )
         print(f"Results written to {out}")
 
     if failed:
+        return 1
+    if args.fail_on_diff and has_drift(results, normalize=args.normalize):
+        print("Behaviour drift detected between eras (--fail-on-diff).", file=sys.stderr)
         return 1
     # Non-zero snippet exit in every era is worth flagging, not failing the tool.
     return 0

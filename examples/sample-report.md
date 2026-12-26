@@ -6,11 +6,15 @@ Snippet: `examples/demo.py`  ·  Eras: `examples/eras.json`
 
 ## Summary
 
-Era                   | Exit | Stdout  | Stderr  | Time  | Installed        
---------------------- | ---- | ------- | ------- | ----- | -----------------
-2021 (pydantic v1)    | 0    | 4 lines | 0 lines | 0.1s  | pydantic==1.10.13
-2024 (pydantic v2)    | 0    | 5 lines | 0 lines | 0.24s | pydantic==2.11.0 
-2026 (pydantic v2.14) | 0    | 5 lines | 0 lines | 0.25s | pydantic==2.14.4 
+Era                   | Exit | Stdout  | Stderr  | Warnings | Time  | Installed        
+--------------------- | ---- | ------- | ------- | -------- | ----- | -----------------
+2021 (pydantic v1)    | 0    | 4 lines | 0 lines | 0        | 0.1s  | pydantic==1.10.13
+2024 (pydantic v2)    | 0    | 5 lines | 0 lines | 0        | 0.19s | pydantic==2.11.0 
+2026 (pydantic v2.14) | 0    | 5 lines | 0 lines | 0        | 0.2s  | pydantic==2.14.4 
+
+## Warnings
+
+No warnings captured in stderr.
 
 ## 2021 (pydantic v1)
 
@@ -26,7 +30,7 @@ age
 
 ## 2024 (pydantic v2)
 
-Exit code: 0  |  0.24s  |  pydantic==2.11.0
+Exit code: 0  |  0.19s  |  pydantic==2.11.0
 
 ### stdout
 ```
@@ -39,7 +43,7 @@ age
 
 ## 2026 (pydantic v2.14)
 
-Exit code: 0  |  0.25s  |  pydantic==2.14.4
+Exit code: 0  |  0.2s  |  pydantic==2.14.4
 
 ### stdout
 ```

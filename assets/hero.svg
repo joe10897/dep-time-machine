@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="dep-time-machine: same code, three dependency eras, behaviour diff">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#f0b429"/>
+  <text x="64" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="54" font-weight="700" fill="#ffffff">dep-time-machine</text>
+  <text x="64" y="138" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="27" fill="#c9d1d9">Same code. Different dependency eras. See exactly what changed.</text>
+  <text x="64" y="176" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#8b949e">stdout · stderr · exit code · warnings — actually executed, not guessed</text>
+
+  <!-- era cards -->
+  <g font-family="ui-monospace, Menlo, monospace">
+    <rect x="64" y="220" width="352" height="250" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <rect x="464" y="220" width="352" height="250" rx="14" fill="#0d1117" stroke="#f0b429" stroke-width="2"/>
+    <rect x="864" y="220" width="352" height="250" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+
+    <text x="92" y="268" font-size="30" font-weight="700" fill="#ffffff">2021</text>
+    <text x="92" y="298" font-size="17" fill="#8b949e">pydantic==1.10.13</text>
+    <text x="92" y="348" font-size="17" fill="#3fb950">user.dict()  OK</text>
+    <text x="92" y="384" font-size="17" fill="#3fb950">from pydantic import</text>
+    <text x="92" y="410" font-size="17" fill="#3fb950">  BaseSettings  OK</text>
+    <text x="92" y="446" font-size="15" fill="#8b949e">warnings: 0</text>
+
+    <text x="492" y="268" font-size="30" font-weight="700" fill="#ffffff">2024</text>
+    <text x="492" y="298" font-size="17" fill="#8b949e">pydantic==2.11.0</text>
+    <text x="492" y="348" font-size="17" fill="#f0b429">user.dict()  deprecated</text>
+    <text x="492" y="384" font-size="17" fill="#f85149">BaseSettings  moved</text>
+    <text x="492" y="410" font-size="17" fill="#f85149">from_orm  PydanticUserError</text>
+    <text x="492" y="446" font-size="15" fill="#f0b429">warnings: 4  ← new</text>
+
+    <text x="892" y="268" font-size="30" font-weight="700" fill="#ffffff">2026</text>
+    <text x="892" y="298" font-size="17" fill="#8b949e">pydantic==2.14.4</text>
+    <text x="892" y="348" font-size="17" fill="#3fb950">user.model_dump()  OK</text>
+    <text x="892" y="384" font-size="17" fill="#3fb950">model_validate()  OK</text>
+    <text x="892" y="410" font-size="17" fill="#8b949e">stderr diff: visible</text>
+    <text x="892" y="446" font-size="15" fill="#8b949e">warnings: 4</text>
+
+    <text x="416" y="352" font-size="34" fill="#f0b429">→</text>
+    <text x="816" y="352" font-size="34" fill="#f0b429">→</text>
+  </g>
+
+  <rect x="64" y="512" width="1152" height="64" rx="12" fill="#010409" stroke="#30363d"/>
+  <text x="92" y="552" font-family="ui-monospace, Menlo, monospace" font-size="21" fill="#c9d1d9"><tspan fill="#f0b429">$</tspan> uvx dep-time-machine run --snippet demo.py --eras eras.json --fail-on-diff</text>
+  <text x="64" y="614" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#8b949e">No Docker · stdlib only · Python ≥ 3.10 · MIT · contributors welcome</text>
+</svg>

@@ -2,19 +2,31 @@
 
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-green)](https://github.com/joe10897/dep-time-machine)
+[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-green)](https://github.com/joe10897/dep-time-machine)
+
+![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
 
 **Run the same Python snippet under different dependency versions — and see exactly what changed.**
 
-Ever upgraded a library and wondered *"did this used to behave differently?"* dep-time-machine answers that in seconds: it spins up an isolated venv per era, installs that era's pinned dependencies, runs your snippet in each one, and shows you a side-by-side diff of stdout, stderr, and exit codes.
+Ever upgraded a library and wondered *"did this used to behave differently?"* dep-time-machine answers that in seconds: it spins up an isolated venv per era, installs that era's pinned dependencies, runs your snippet in each one, and shows you a side-by-side diff of stdout, stderr, exit codes, and warnings.
 
 No Docker. Stdlib only. One command.
+
+> **Actually executed, not guessed.** Static tools can tell you an API was renamed. dep-time-machine runs your code under each version and proves what the behaviour change looks like — for any package you can pin, not just a curated list.
+
+**Try it now, no install:**
+
+```bash
+uvx dep-time-machine run --snippet examples/demo.py --eras examples/eras.json
+# or: pipx run dep-time-machine run --snippet examples/demo.py --eras examples/eras.json
+```
+
+New here? Star the repo, try a demo, and if you want to build with us, see [Contributing](#contributing--developers-welcome) — first-time contributors are very welcome.
 
 ## The 30-second demo
 
 ```bash
-pip install -e .
-deptime run --snippet examples/demo.py --eras examples/eras.json
+uvx dep-time-machine run --snippet examples/demo.py --eras examples/eras.json
 ```
 
 The demo validates one bad input with pydantic — under pydantic v1 (2021), v2.11 (2024), and v2.14 (2026). Same code, same input. Different error messages:
@@ -25,11 +37,11 @@ Running examples/demo.py under 3 era(s): 2021 (pydantic v1), 2024 (pydantic v2),
 
 ## Summary
 
-Era                   | Exit | Stdout  | Stderr  | Time  | Installed
---------------------- | ---- | ------- | ------- | ----- | -----------------
-2021 (pydantic v1)    | 0    | 4 lines | 0 lines | 0.1s  | pydantic==1.10.13
-2024 (pydantic v2)    | 0    | 5 lines | 0 lines | 0.24s | pydantic==2.11.0
-2026 (pydantic v2.14) | 0    | 5 lines | 0 lines | 0.25s | pydantic==2.14.4
+Era                   | Exit | Stdout  | Stderr  | Warnings | Time  | Installed
+--------------------- | ---- | ------- | ------- | -------- | ----- | -----------------
+2021 (pydantic v1)    | 0    | 4 lines | 0 lines | 0        | 0.1s  | pydantic==1.10.13
+2024 (pydantic v2)    | 0    | 5 lines | 0 lines | 0        | 0.24s | pydantic==2.11.0
+2026 (pydantic v2.14) | 0    | 5 lines | 0 lines | 0        | 0.25s | pydantic==2.14.4
 
 ## Diffs (consecutive eras)
 
@@ -48,7 +60,7 @@ Both eras reject the input — but v1's message (`value is not a valid integer`)
 ### Second demo: the API itself changed
 
 ```bash
-deptime run --snippet examples/demo_api.py --eras examples/eras.json
+dep-time-machine run --snippet examples/demo_api.py --eras examples/eras.json
 ```
 
 `examples/demo_api.py` tries `.dict()` / `.model_dump()` / `.json()` / `.model_dump_json()` / `.schema()` / `.model_json_schema()` on the same model. In 2021, `model_dump()` and `model_dump_json()` are `AttributeError`; in 2024 and 2026 they work, while the old `.dict()` / `.json()` / `.schema()` calls still work but print deprecation warnings to stderr. Full output in [`examples/sample-report-api.md`](examples/sample-report-api.md).
@@ -56,7 +68,7 @@ deptime run --snippet examples/demo_api.py --eras examples/eras.json
 ### Third demo: BaseSettings moved out of pydantic
 
 ```bash
-deptime run --snippet examples/demo_settings.py --eras examples/eras_settings.json
+dep-time-machine run --snippet examples/demo_settings.py --eras examples/eras_settings.json
 ```
 
 `examples/demo_settings.py` tries `from pydantic import BaseSettings` and `from pydantic_settings import BaseSettings`, then loads `APP_APP_NAME` / `APP_DEBUG` from the environment with whichever import works. In 2021, the pydantic import works and `pydantic-settings` isn't installed; in 2024 (pydantic 2.11.0 + pydantic-settings 2.5.2) and 2026 (pydantic 2.14.4 + pydantic-settings 2.13.0), the pydantic import raises `PydanticImportError` ("`BaseSettings` has been moved to the `pydantic-settings` package") while the `pydantic_settings` import works — and the env-var values (`from-env`, `True`) come through identically in all three eras. Full output in [`examples/sample-report-settings.md`](examples/sample-report-settings.md).
@@ -64,16 +76,24 @@ deptime run --snippet examples/demo_settings.py --eras examples/eras_settings.js
 ### Fourth demo: validators, config, and orm_mode
 
 ```bash
-deptime run --snippet examples/demo_migration.py --eras examples/eras.json
+dep-time-machine run --snippet examples/demo_migration.py --eras examples/eras.json
 ```
 
-`examples/demo_migration.py` tries the v1 style (`@validator`, `class Config` with `orm_mode = True`, `User.from_orm(...)`) and the v2 style (`@field_validator`, `model_config = ConfigDict(from_attributes=True)`, `User.model_validate(...)`) on the same model. In 2021 the v1 style works and the v2 style cannot even import `field_validator`. In 2024 and 2026 the v2 style works, while the v1 style warns on stderr (`@validator` deprecated, `orm_mode` renamed to `from_attributes`, `from_orm` deprecated) and then fails with `PydanticUserError: You must set the config attribute 'from_attributes=True' to use from_orm` — `orm_mode = True` alone no longer gets you there. The 2026 era also adds a class-based-config deprecation warning that 2024 does not print. Full output in [`examples/sample-report-migration.md`](examples/sample-report-migration.md).
+`examples/demo_migration.py` tries the v1 style (`@validator`, `class Config` with `orm_mode = True`, `User.from_orm(...)`) and the v2 style (`@field_validator`, `model_config = ConfigDict(from_attributes=True)`, `User.model_validate(...)`) on the same model. In 2021 the v1 style works and the v2 style cannot even import `field_validator`. In 2024 and 2026 the v2 style works, while the v1 style warns on stderr (`@validator` deprecated, `orm_mode` renamed to `from_attributes`, `from_orm` deprecated) and then fails with `PydanticUserError: You must set the config attribute 'from_attributes=True' to use from_orm` — `orm_mode = True` alone no longer gets you there. Snippets run with `-W default`, so the class-based-config deprecation warning shows up in both v2 eras instead of being hidden by Python's default warning filters. Full output in [`examples/sample-report-migration.md`](examples/sample-report-migration.md).
 
 Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automatically; dep-time-machine is the check before and after — run the same snippet under both eras and diff stdout, stderr, and exit codes to see what the rewrite actually changed.
 
 ## Install
 
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
+
+```bash
+uvx dep-time-machine --help          # zero-install, recommended
+pipx install dep-time-machine        # persistent CLI
+pip install dep-time-machine         # into your environment
+```
+
+From source (for contributors):
 
 ```bash
 git clone https://github.com/joe10897/dep-time-machine
@@ -108,7 +128,7 @@ packages = ["pydantic==1.10.13"]
 **3. Run it:**
 
 ```bash
-deptime run --snippet my_snippet.py --eras my_eras.json
+dep-time-machine run --snippet my_snippet.py --eras my_eras.json
 ```
 
 ### Options
@@ -121,7 +141,9 @@ deptime run --snippet my_snippet.py --eras my_eras.json
 | `--install-timeout SECONDS` | Max seconds for `pip install` per era (default: 300) |
 | `--report out.md` | Also write a Markdown report |
 | `--json out.json` | Also write raw results (stdout/stderr/exit code/installed versions) as JSON |
-| `-q / --quiet` | Summary table + diffs only |
+| `-q / --quiet` | Summary table, warnings and diffs only |
+| `--normalize` | Normalize paths, addresses, timestamps and doc-link versions before diffing |
+| `--fail-on-diff` | Exit 1 if behaviour drifts between eras (CI mode; combine with `--normalize`) |
 | `--keep-venvs` | Keep the per-era venvs instead of deleting them (debugging) |
 
 ## What you get per era
@@ -130,6 +152,8 @@ deptime run --snippet my_snippet.py --eras my_eras.json
 - **exact installed versions** (`pip list`), so a diff is traceable to a real version, not a pin that resolved differently
 - **wall time**, plus timeout and install-failure reporting (a failed `pip install` is recorded, not fatal — the other eras still run)
 - **unified diffs** of stdout and stderr between consecutive eras, and an `identical` note when nothing changed
+- **warnings summary** — deprecation and other warnings parsed out of stderr, counted per era, with what appeared or disappeared between eras (snippets run with `-W default`, so library-internal warnings are not hidden)
+- **CI mode** — `--fail-on-diff` exits non-zero when stdout, stderr, or exit code drift between eras; add `--normalize` so paths and doc-link versions do not count as drift
 
 ## Why it's cool
 
@@ -143,7 +167,7 @@ deptime run --snippet my_snippet.py --eras my_eras.json
 ```
 dep-time-machine/
 ├── src/deptime/
-│   ├── cli.py       # argparse CLI: `deptime run ...`
+│   ├── cli.py       # argparse CLI: `dep-time-machine run ...`
 │   ├── runner.py    # per-era venvs, pip install, capture, installed versions
 │   ├── diffing.py   # summary table, unified diffs, Markdown report
 │   └── __main__.py  # `python -m deptime`
@@ -169,12 +193,33 @@ dep-time-machine/
 - [ ] **Return-value capture** — structured comparison of a snippet's return value, not just printed output
 - [ ] **HTML report** — a shareable side-by-side page with syntax highlighting
 - [ ] **Caching** — reuse an era's venv across runs instead of rebuilding it
-- [ ] **CI mode** — exit non-zero when behaviour drifts between eras, for regression gates
+- [x] **CI mode** — `--fail-on-diff` exits non-zero when behaviour drifts between eras, for regression gates
+- [x] **Warnings summary** — warnings parsed from stderr, counted per era, with new/gone tracking between eras
 - [ ] **More demo eras** — `requests`, `click`, `numpy` behaviour changes across versions
 
 ## MVP scope
 
-This is v0.1.0: three-era comparison over stdout/stderr/exit code, JSON + TOML era files, Markdown/JSON reports, stdlib only, no Docker. Python-version eras, HTML reports, and CI mode are deliberately out of scope for now.
+This is v0.2.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON reports, stdlib only, no Docker. Python-version eras, HTML reports, and venv caching are deliberately out of scope for now.
+
+## For coding agents
+
+This repo ships an Agent Skill at [`skills/dep-time-machine/SKILL.md`](skills/dep-time-machine/SKILL.md). Point your coding agent at it and it will know when to verify a dependency upgrade by actually running the same snippet under the old and new versions, how to write the eras file, and how to read the warnings summary and diff.
+
+## Contributing — developers welcome
+
+dep-time-machine is open source (MIT) and built in the open. **Developers of every level are welcome** — whether it's your first pull request or your hundredth.
+
+Good places to start:
+
+- **New demo eras** — `requests`, `click`, `numpy`, `sqlalchemy`… a small snippet plus an eras file is a complete contribution
+- **Venv caching + parallel eras** — the biggest speed win left on the roadmap
+- **Python-version eras** — run eras under different interpreters, not just different packages
+- **Return-value capture, HTML reports, pairwise diffs**
+- **Docs, translations, and bug reports** — a clear reproduction snippet is gold here
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup (two commands), how to run the tests, and what a good PR looks like. Not sure where to begin? Open an issue and say hello — we'll find you a first task together.
+
+If this project is useful to you, a star helps other developers find it. If you build something with it, tell us in an issue — we love seeing real upgrade stories.
 
 ## License
 

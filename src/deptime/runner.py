@@ -9,12 +9,18 @@ An "era" is a named set of pinned packages, e.g. ``{"name": "2021",
    stderr, exit code and wall time,
 4. record the exact installed versions (``pip list --format=json``).
 
+Snippets run with ``-W default`` so deprecation warnings from library
+internals are shown instead of being hidden by Python's default warning
+filters, and with UTF-8 output encoding regardless of the host locale.
+
 No Docker, no network beyond pip. Stdlib only.
 """
 
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +28,11 @@ import tempfile
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+
+# Era names become directory names, so keep them to a safe alphabet:
+# no path separators, no "..", no leading dot or dash.
+_ERA_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+_ERA_KEYS = {"name", "packages", "label"}
 
 
 @dataclass
@@ -54,7 +65,37 @@ class EraResult:
     venv_path: str = ""
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        # venv_path is a local temp path; keep it out of shared reports.
+        data = asdict(self)
+        data.pop("venv_path", None)
+        return data
+
+
+def _validate_era(raw: object, index: int, path: Path) -> Era:
+    where = f"era #{index + 1} in {path}"
+    if not isinstance(raw, dict):
+        raise ValueError(f"{where}: each era must be an object/table, got {type(raw).__name__}")
+    unknown = set(raw) - _ERA_KEYS
+    if unknown:
+        raise ValueError(f"{where}: unknown key(s) {sorted(unknown)} (allowed: {sorted(_ERA_KEYS)})")
+    name = raw.get("name")
+    if not isinstance(name, str) or not name:
+        raise ValueError(f"{where}: 'name' is required and must be a non-empty string")
+    if not _ERA_NAME_RE.match(name) or ".." in name:
+        raise ValueError(
+            f"{where}: era name {name!r} is not allowed; use letters, digits, '.', '_' or '-' "
+            "(no path separators), starting with a letter or digit"
+        )
+    packages = raw.get("packages", [])
+    if isinstance(packages, str) or not isinstance(packages, (list, tuple)):
+        raise ValueError(f"{where} ({name}): 'packages' must be a list of strings, e.g. [\"pydantic==1.10.13\"]")
+    for pkg in packages:
+        if not isinstance(pkg, str) or not pkg.strip():
+            raise ValueError(f"{where} ({name}): each package must be a non-empty string, got {pkg!r}")
+    label = raw.get("label", "")
+    if not isinstance(label, str):
+        raise ValueError(f"{where} ({name}): 'label' must be a string")
+    return Era(name=name, packages=list(packages), label=label)
 
 
 def load_eras(path: str | Path) -> list[Era]:
@@ -63,20 +104,37 @@ def load_eras(path: str | Path) -> list[Era]:
     JSON shape: ``{"eras": [{"name": "2021", "packages": [...]}, ...]}``
     or a bare list of era objects. TOML shape: ``[[eras]]`` tables with
     the same keys. ``label`` is an optional human-readable note.
+
+    Raises ``ValueError`` with a readable message for malformed files,
+    so callers can show it instead of a traceback.
     """
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"eras file not found: {path}")
+    text = path.read_text(encoding="utf-8")
     if path.suffix == ".toml":
         import tomllib
 
-        data = tomllib.loads(path.read_text())
+        try:
+            data = tomllib.loads(text)
+        except tomllib.TOMLDecodeError as exc:
+            raise ValueError(f"invalid TOML in {path}: {exc}") from exc
     elif path.suffix == ".json":
-        data = json.loads(path.read_text())
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid JSON in {path}: {exc}") from exc
     else:
         raise ValueError(f"unsupported eras file (use .json or .toml): {path}")
-    raw = data["eras"] if isinstance(data, dict) else data
-    eras = [Era(name=e["name"], packages=list(e.get("packages", [])), label=e.get("label", "")) for e in raw]
+    if isinstance(data, dict):
+        if "eras" not in data:
+            raise ValueError(f"{path}: expected a top-level 'eras' list")
+        raw = data["eras"]
+    else:
+        raw = data
+    if not isinstance(raw, list):
+        raise ValueError(f"{path}: 'eras' must be a list")
+    eras = [_validate_era(e, i, path) for i, e in enumerate(raw)]
     if not eras:
         raise ValueError(f"no eras defined in {path}")
     if len({e.name for e in eras}) != len(eras):
@@ -88,8 +146,12 @@ def _venv_python(venv: Path) -> Path:
     return venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 
-def _run(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+def _run(
+    cmd: list[str], timeout: float, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=env
+    )
 
 
 def run_era(
@@ -105,6 +167,7 @@ def run_era(
 
     The venv lives in a temp dir and is deleted afterwards unless
     ``keep_venv`` is set (handy for debugging a failed install).
+    Failures are recorded in the result, not raised.
     """
     snippet = Path(snippet)
     if not snippet.exists():
@@ -112,10 +175,21 @@ def run_era(
     result = EraResult(era=era.display, packages_requested=list(era.packages))
     base = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="deptime-"))
     venv = base / f"venv-{era.name}"
+    # Era names are validated in load_eras, but Era can also be built
+    # directly in code; refuse anything that escapes the temp dir.
+    if venv.resolve().parent != base.resolve():
+        result.install_error = f"unsafe era name: {era.name!r}"
+        if not keep_venv and not workdir:
+            shutil.rmtree(base, ignore_errors=True)
+        return result
     result.venv_path = str(venv)
     try:
         # 1. Fresh venv for this era.
-        proc = _run([sys.executable, "-m", "venv", str(venv)], timeout=120)
+        try:
+            proc = _run([sys.executable, "-m", "venv", str(venv)], timeout=120)
+        except subprocess.TimeoutExpired:
+            result.install_error = "venv creation timed out after 120s"
+            return result
         if proc.returncode != 0:
             result.install_error = f"venv creation failed:\n{proc.stderr or proc.stdout}"
             return result
@@ -147,17 +221,20 @@ def run_era(
         except (subprocess.TimeoutExpired, json.JSONDecodeError):
             pass  # installed versions are nice-to-have, not fatal
 
-        # 4. Run the snippet, capturing everything.
+        # 4. Run the snippet, capturing everything. -W default surfaces
+        # deprecation warnings that Python would otherwise hide; UTF-8
+        # output keeps Chinese/emoji intact on any locale.
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
         start = time.monotonic()
         try:
-            proc = _run([str(python), str(snippet.resolve())], timeout=timeout)
+            proc = _run([str(python), "-W", "default", str(snippet.resolve())], timeout=timeout, env=env)
             result.stdout, result.stderr, result.exit_code = proc.stdout, proc.stderr, proc.returncode
         except subprocess.TimeoutExpired as exc:
             result.timed_out = True
-            result.stdout = exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-            result.stderr = (exc.stderr.decode() if isinstance(exc.stderr, bytes) else (exc.stderr or "")) or (
-                f"snippet timed out after {timeout}s"
-            )
+            result.stdout = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+            result.stderr = (
+                exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+            ) or (f"snippet timed out after {timeout}s")
         result.duration_s = round(time.monotonic() - start, 2)
         return result
     finally:
