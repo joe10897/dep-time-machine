@@ -16,7 +16,7 @@ from deptime.diffing import (
     summary_table,
     warnings_summary,
 )
-from deptime.runner import Era, EraResult, _parse_toml_fallback, load_eras
+from deptime.runner import Era, EraResult, _cache_key, _cached_venv, _parse_toml_fallback, load_eras
 
 
 def _load(payload):
@@ -213,6 +213,21 @@ def test_html_report_escapes_and_colours():
     assert 'class="add"' in page and 'class="del"' in page
     assert "NEW in 2024" in page and "UserWarning" in page
     assert page.startswith("<!DOCTYPE html>")
+
+
+def test_venv_cache_key_and_hit():
+    # Same pins in any order -> same key; different pins -> different key.
+    assert _cache_key(["a==1", "b==2"]) == _cache_key(["b==2", "a==1"])
+    assert _cache_key(["a==1"]) != _cache_key(["a==2"])
+    with tempfile.TemporaryDirectory() as d:
+        cache = Path(d)
+        assert _cached_venv(cache, ["a==1"]) is None  # empty cache misses
+        venv = cache / _cache_key(["a==1"])
+        (venv / "bin").mkdir(parents=True)
+        (venv / "bin" / "python").write_text("")
+        assert _cached_venv(cache, ["a==1"]) is None  # no marker -> not complete
+        (venv / ".deptime-complete.json").write_text("{}")
+        assert _cached_venv(cache, ["a==1"]) == venv
 
 
 if __name__ == "__main__":

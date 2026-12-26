@@ -2,7 +2,7 @@
 
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-green)](https://github.com/joe10897/dep-time-machine)
+[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-green)](https://github.com/joe10897/dep-time-machine)
 
 ![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
 
@@ -146,6 +146,8 @@ dep-time-machine run --snippet my_snippet.py --eras my_eras.json
 | `--normalize` | Normalize paths, addresses, timestamps and doc-link versions before diffing |
 | `--fail-on-diff` | Exit 1 if behaviour drifts between eras (CI mode; combine with `--normalize`) |
 | `--keep-venvs` | Keep the per-era venvs instead of deleting them (debugging) |
+| `--no-cache` | Do not reuse cached era venvs |
+| `--cache-dir PATH` | Cached era venvs directory (default `~/.cache/dep-time-machine/venvs`, or `$DEPTIME_CACHE_DIR`) |
 
 ## What you get per era
 
@@ -154,6 +156,7 @@ dep-time-machine run --snippet my_snippet.py --eras my_eras.json
 - **wall time**, plus timeout and install-failure reporting (a failed `pip install` is recorded, not fatal — the other eras still run)
 - **unified diffs** of stdout and stderr between consecutive eras, and an `identical` note when nothing changed
 - **warnings summary** — deprecation and other warnings parsed out of stderr, counted per era, with what appeared or disappeared between eras (snippets run with `-W default`, so library-internal warnings are not hidden)
+- **Venv cache** — era venvs are cached by interpreter + exact pins, so repeat runs skip venv creation and pip install (measured 16.9s → 0.34s on the click demo); `--no-cache` opts out
 - **HTML report** — `--html report.html` writes one self-contained page: a drift verdict banner, era cards (exit code, warnings, versions), new/gone warning badges, and coloured diffs. Attach it to a PR or CI artifacts; see [`examples/sample-report-migration.html`](examples/sample-report-migration.html)
 - **CI mode** — `--fail-on-diff` exits non-zero when stdout, stderr, or exit code drift between eras; add `--normalize` so paths and doc-link versions do not count as drift
 
@@ -194,14 +197,14 @@ dep-time-machine/
 - [ ] **Python-version eras** — run eras under different interpreters (e.g. 3.10 vs 3.12), not just different packages
 - [ ] **Return-value capture** — structured comparison of a snippet's return value, not just printed output
 - [x] **HTML report** — `--html` writes a shareable single-file page with era cards and coloured diffs
-- [ ] **Caching** — reuse an era's venv across runs instead of rebuilding it
+- [x] **Caching** — era venvs cached by interpreter + pins; repeat runs are ~50x faster
 - [x] **CI mode** — `--fail-on-diff` exits non-zero when behaviour drifts between eras, for regression gates
 - [x] **Warnings summary** — warnings parsed from stderr, counted per era, with new/gone tracking between eras
 - [ ] **More demo eras** — `requests`, `click`, `numpy` behaviour changes across versions
 
 ## MVP scope
 
-This is v0.3.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, stdlib only, no Docker. Python-version eras and venv caching are deliberately out of scope for now.
+This is v0.4.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, venv caching, stdlib only, no Docker. Python-version eras are deliberately out of scope for now.
 
 ## For coding agents
 

@@ -18,6 +18,7 @@ No Docker, no network beyond pip. Stdlib only.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -62,6 +63,7 @@ class EraResult:
     install_ok: bool = False
     install_error: str = ""
     timed_out: bool = False
+    cached: bool = False
     venv_path: str = ""
 
     def to_dict(self) -> dict:
@@ -196,6 +198,33 @@ def _run(
     )
 
 
+def default_cache_dir() -> Path:
+    """Where era venvs are cached between runs.
+
+    ``DEPTIME_CACHE_DIR`` overrides; otherwise XDG cache or ~/.cache.
+    """
+    override = os.environ.get("DEPTIME_CACHE_DIR")
+    if override:
+        return Path(override)
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    base = Path(xdg) if xdg else Path.home() / ".cache"
+    return base / "dep-time-machine" / "venvs"
+
+
+def _cache_key(packages: list[str]) -> str:
+    """Identity of an era environment: interpreter + exact pins."""
+    material = "\n".join([f"python {sys.version_info.major}.{sys.version_info.minor}", *sorted(packages)])
+    return hashlib.sha256(material.encode()).hexdigest()[:16]
+
+
+def _cached_venv(cache_dir: Path, packages: list[str]) -> Path | None:
+    venv = cache_dir / _cache_key(packages)
+    marker = venv / ".deptime-complete.json"
+    if marker.exists() and _venv_python(venv).exists():
+        return venv
+    return None
+
+
 def run_era(
     era: Era,
     snippet: str | Path,
@@ -204,6 +233,8 @@ def run_era(
     install_timeout: float = 300.0,
     workdir: str | Path | None = None,
     keep_venv: bool = False,
+    cache_dir: str | Path | None = None,
+    use_cache: bool = True,
 ) -> EraResult:
     """Run ``snippet`` under ``era``'s pinned packages. Returns an EraResult.
 
@@ -215,6 +246,12 @@ def run_era(
     if not snippet.exists():
         raise FileNotFoundError(f"snippet not found: {snippet}")
     result = EraResult(era=era.display, packages_requested=list(era.packages))
+    cache_path = Path(cache_dir) if cache_dir else default_cache_dir()
+    if use_cache and not workdir:
+        hit = _cached_venv(cache_path, era.packages)
+        if hit is not None:
+            result.cached = True
+            return _run_snippet_in_venv(result, hit, snippet, timeout=timeout)
     base = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="deptime-"))
     venv = base / f"venv-{era.name}"
     # Era names are validated in load_eras, but Era can also be built
@@ -263,25 +300,60 @@ def run_era(
         except (subprocess.TimeoutExpired, json.JSONDecodeError):
             pass  # installed versions are nice-to-have, not fatal
 
-        # 4. Run the snippet, capturing everything. -W default surfaces
-        # deprecation warnings that Python would otherwise hide; UTF-8
-        # output keeps Chinese/emoji intact on any locale.
-        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
-        start = time.monotonic()
-        try:
-            proc = _run([str(python), "-W", "default", str(snippet.resolve())], timeout=timeout, env=env)
-            result.stdout, result.stderr, result.exit_code = proc.stdout, proc.stderr, proc.returncode
-        except subprocess.TimeoutExpired as exc:
-            result.timed_out = True
-            result.stdout = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-            result.stderr = (
-                exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
-            ) or (f"snippet timed out after {timeout}s")
-        result.duration_s = round(time.monotonic() - start, 2)
-        return result
+        # 4. Park the built venv in the cache so the next run with the
+        # same pins skips venv creation and pip install entirely.
+        if use_cache and not workdir and not keep_venv:
+            try:
+                cache_path.mkdir(parents=True, exist_ok=True)
+                dest = cache_path / _cache_key(era.packages)
+                if not dest.exists():
+                    shutil.move(str(venv), str(dest))
+                    (dest / ".deptime-complete.json").write_text(
+                        json.dumps({"packages": era.packages, "installed": result.installed}), encoding="utf-8"
+                    )
+                    venv = dest
+                    python = _venv_python(venv)
+                    result.venv_path = str(venv)
+            except OSError:
+                pass  # caching is an optimisation; never fail the run for it
+
+        # 5. Run the snippet.
+        return _run_snippet_in_venv(result, venv, snippet, timeout=timeout, python=python)
     finally:
         if not keep_venv:
             shutil.rmtree(base, ignore_errors=True)
+
+
+def _run_snippet_in_venv(
+    result: EraResult, venv: Path, snippet: Path, *, timeout: float, python: Path | None = None
+) -> EraResult:
+    """Run the snippet in an already-built venv and fill in the result.
+
+    -W default surfaces deprecation warnings Python would otherwise
+    hide; UTF-8 output keeps Chinese/emoji intact on any locale.
+    """
+    python = python or _venv_python(venv)
+    result.venv_path = str(venv)
+    result.install_ok = True
+    if result.cached and not result.installed:
+        marker = venv / ".deptime-complete.json"
+        try:
+            result.installed = json.loads(marker.read_text(encoding="utf-8")).get("installed", {})
+        except (OSError, json.JSONDecodeError):
+            pass
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    start = time.monotonic()
+    try:
+        proc = _run([str(python), "-W", "default", str(snippet.resolve())], timeout=timeout, env=env)
+        result.stdout, result.stderr, result.exit_code = proc.stdout, proc.stderr, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        result.timed_out = True
+        result.stdout = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        result.stderr = (
+            exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+        ) or (f"snippet timed out after {timeout}s")
+    result.duration_s = round(time.monotonic() - start, 2)
+    return result
 
 
 def run_all(
@@ -291,9 +363,14 @@ def run_all(
     timeout: float = 60.0,
     install_timeout: float = 300.0,
     keep_venvs: bool = False,
+    cache_dir: str | Path | None = None,
+    use_cache: bool = True,
 ) -> list[EraResult]:
     """Run the snippet under every era, in order. Failures are recorded, not raised."""
     return [
-        run_era(era, snippet, timeout=timeout, install_timeout=install_timeout, keep_venv=keep_venvs)
+        run_era(
+            era, snippet, timeout=timeout, install_timeout=install_timeout,
+            keep_venv=keep_venvs, cache_dir=cache_dir, use_cache=use_cache,
+        )
         for era in eras
     ]

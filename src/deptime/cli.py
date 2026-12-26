@@ -32,6 +32,8 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--json", dest="json_out", help="Also write raw results (JSON) to this path.")
     run.add_argument("--html", dest="html_out", help="Also write a standalone HTML report to this path.")
     run.add_argument("--keep-venvs", action="store_true", help="Keep the per-era venvs (debugging).")
+    run.add_argument("--no-cache", action="store_true", help="Do not reuse cached era venvs.")
+    run.add_argument("--cache-dir", help="Directory for cached era venvs (default: ~/.cache/dep-time-machine/venvs).")
     run.add_argument(
         "--normalize",
         action="store_true",
@@ -58,7 +60,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
     print(f"Running {args.snippet} under {len(eras)} era(s): {', '.join(e.display for e in eras)}")
     results = run_all(
-        eras, args.snippet, timeout=args.timeout, install_timeout=args.install_timeout, keep_venvs=args.keep_venvs
+        eras, args.snippet, timeout=args.timeout, install_timeout=args.install_timeout, keep_venvs=args.keep_venvs,
+        cache_dir=args.cache_dir, use_cache=not args.no_cache
     )
 
     failed = [r for r in results if not r.install_ok]

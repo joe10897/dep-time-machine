@@ -60,6 +60,8 @@ access for pip installs inside the era venvs.
    - `--fail-on-diff` — exit 1 if behaviour drifts (CI gate; combine
      with `--normalize`)
    - `--report out.md` / `--json out.json` — save the full report
+   - Era venvs are cached by pins, so repeat runs are fast; `--no-cache`
+     forces a fresh build
    - `-q` — summary, warnings, and diffs only
 4. Read the output in this order:
    - Summary table: exit codes and warning counts per era
