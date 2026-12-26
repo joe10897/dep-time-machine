@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "requests 2.26", "packages": ["requests==2.26.0"]},
+  {"name": "2024", "label": "requests 2.32", "packages": ["requests==2.32.3"]},
+  {"name": "2026", "label": "requests 2.34", "packages": ["requests==2.34.2"]}
+]}

@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "click 8.0", "packages": ["click==8.0.3"]},
+  {"name": "2024", "label": "click 8.1", "packages": ["click==8.1.7"]},
+  {"name": "2026", "label": "click 8.5", "packages": ["click==8.5.1"]}
+]}
