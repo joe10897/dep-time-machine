@@ -1,0 +1,27 @@
+{
+  "eras": [
+    {
+      "name": "2021",
+      "label": "typer 0.4",
+      "packages": [
+        "typer==0.4.0",
+        "click==8.0.3"
+      ]
+    },
+    {
+      "name": "2024",
+      "label": "typer 0.15",
+      "packages": [
+        "typer==0.15.1",
+        "click==8.1.7"
+      ]
+    },
+    {
+      "name": "2026",
+      "label": "typer 0.30",
+      "packages": [
+        "typer==0.30.1"
+      ]
+    }
+  ]
+}

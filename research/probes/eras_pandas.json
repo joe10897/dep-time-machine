@@ -1,0 +1,1 @@
+{"eras":[{"label":"pandas 2.1 (oldest cp312)","name":"2021","packages":["pandas==2.1.3"]},{"label":"pandas 2.2","name":"2024","packages":["pandas==2.2.3"]},{"label":"pandas 3.1","name":"2026","packages":["pandas==3.1.2"]}]}

@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "pyyaml 6.0", "packages": ["pyyaml==6.0"]},
+  {"name": "2024", "label": "pyyaml 6.0.2", "packages": ["pyyaml==6.0.2"]},
+  {"name": "2026", "label": "pyyaml 6.0.5", "packages": ["pyyaml==6.0.5"]}
+]}

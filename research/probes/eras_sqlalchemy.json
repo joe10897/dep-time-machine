@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "sqlalchemy 1.4", "packages": ["sqlalchemy==1.4.29"]},
+  {"name": "2024", "label": "sqlalchemy 2.0", "packages": ["sqlalchemy==2.0.36"]},
+  {"name": "2026", "label": "sqlalchemy 2.1", "packages": ["sqlalchemy==2.1.10"]}
+]}

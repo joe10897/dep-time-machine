@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "urllib3 1.26", "packages": ["urllib3==1.26.7"]},
+  {"name": "2024", "label": "urllib3 2.3", "packages": ["urllib3==2.3.0"]},
+  {"name": "2026", "label": "urllib3 2.8", "packages": ["urllib3==2.8.1"]}
+]}

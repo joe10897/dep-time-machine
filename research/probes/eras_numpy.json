@@ -1,0 +1,1 @@
+{"eras":[{"label":"numpy 1.26 (oldest cp312)","name":"2021","packages":["numpy==1.26.0"]},{"label":"numpy 2.1","name":"2024","packages":["numpy==2.1.3"]},{"label":"numpy 2.5","name":"2026","packages":["numpy==2.5.5"]}]}

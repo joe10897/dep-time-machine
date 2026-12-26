@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "pytest 6.2", "packages": ["pytest==6.2.5"]},
+  {"name": "2024", "label": "pytest 8.3", "packages": ["pytest==8.3.4"]},
+  {"name": "2026", "label": "pytest 9.2", "packages": ["pytest==9.2.0"]}
+]}

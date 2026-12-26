@@ -1,0 +1,26 @@
+{
+  "eras": [
+    {
+      "name": "2021",
+      "label": "flask 2.0",
+      "packages": [
+        "flask==2.0.2",
+        "werkzeug==2.0.3"
+      ]
+    },
+    {
+      "name": "2024",
+      "label": "flask 3.0",
+      "packages": [
+        "flask==3.0.3"
+      ]
+    },
+    {
+      "name": "2026",
+      "label": "flask 3.1",
+      "packages": [
+        "flask==3.1.3"
+      ]
+    }
+  ]
+}
