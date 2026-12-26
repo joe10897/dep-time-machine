@@ -16,7 +16,7 @@ from deptime.diffing import (
     summary_table,
     warnings_summary,
 )
-from deptime.runner import Era, EraResult, load_eras
+from deptime.runner import Era, EraResult, _parse_toml_fallback, load_eras
 
 
 def _load(payload):
@@ -188,6 +188,13 @@ def test_normalize_and_drift():
 def test_result_dict_hides_venv_path():
     r = EraResult(era="2021", packages_requested=[], venv_path="/tmp/deptime-x/venv-2021")
     assert "venv_path" not in r.to_dict()
+
+
+def test_toml_fallback_for_python310():
+    # Python 3.10 has no tomllib; the fallback must parse the documented shape.
+    text = '[[eras]]\nname = "2021"\nlabel = "pydantic v1"\npackages = [\n  "pydantic==1.10.13",\n]\n'
+    data = _parse_toml_fallback(text, Path("eras.toml"))
+    assert data == {"eras": [{"name": "2021", "label": "pydantic v1", "packages": ["pydantic==1.10.13"]}]}
 
 
 if __name__ == "__main__":

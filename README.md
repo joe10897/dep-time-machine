@@ -2,7 +2,7 @@
 
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-green)](https://github.com/joe10897/dep-time-machine)
+[![Version 0.2.1](https://img.shields.io/badge/version-0.2.1-green)](https://github.com/joe10897/dep-time-machine)
 
 ![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
 

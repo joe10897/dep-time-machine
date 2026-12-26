@@ -98,6 +98,45 @@ def _validate_era(raw: object, index: int, path: Path) -> Era:
     return Era(name=name, packages=list(packages), label=label)
 
 
+def _parse_toml_fallback(text: str, path: Path) -> dict:
+    """Minimal TOML reader for eras files on Python 3.10 (no tomllib).
+
+    Supports exactly the documented shape: ``[[eras]]`` tables with
+    string ``name``/``label`` values and a ``packages`` list of strings
+    (single- or multi-line). Anything else raises a readable error
+    pointing at JSON or Python 3.11+.
+    """
+    eras: list[dict] = []
+    current: dict | None = None
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        i += 1
+        if not line or line.startswith("#"):
+            continue
+        if line == "[[eras]]":
+            current = {}
+            eras.append(current)
+            continue
+        if current is None or "=" not in line:
+            raise ValueError(f"invalid TOML in {path}: unsupported line {line!r} (use [[eras]] tables)")
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip()
+        if value.startswith("[") and not value.endswith("]"):
+            while i < len(lines) and not value.endswith("]"):
+                value += " " + lines[i].strip()
+                i += 1
+        if value.startswith("["):
+            value = re.sub(r",\s*]", "]", value)  # TOML allows trailing commas, JSON does not
+        try:
+            parsed = json.loads(value.replace("'", '"')) if value.startswith("[") else json.loads(value)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid TOML in {path}: cannot parse {key} = {value!r}") from exc
+        current[key] = parsed
+    return {"eras": eras}
+
+
 def load_eras(path: str | Path) -> list[Era]:
     """Load eras from a JSON or TOML file.
 
@@ -113,12 +152,15 @@ def load_eras(path: str | Path) -> list[Era]:
         raise FileNotFoundError(f"eras file not found: {path}")
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".toml":
-        import tomllib
-
         try:
-            data = tomllib.loads(text)
-        except tomllib.TOMLDecodeError as exc:
-            raise ValueError(f"invalid TOML in {path}: {exc}") from exc
+            import tomllib
+        except ModuleNotFoundError:  # Python 3.10
+            data = _parse_toml_fallback(text, path)
+        else:
+            try:
+                data = tomllib.loads(text)
+            except tomllib.TOMLDecodeError as exc:
+                raise ValueError(f"invalid TOML in {path}: {exc}") from exc
     elif path.suffix == ".json":
         try:
             data = json.loads(text)
