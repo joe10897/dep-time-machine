@@ -50,7 +50,25 @@ in `pilot-<pkg>.md`; exact-version localization in
 
 \* earliest release installable on Python 3.12. † first release year 2023.
 
-**Headline: 14 of 21 packages drifted; 11 drifted silently.** Happy
+**Headline: 14 of 21 packages drifted; 11 drifted silently.**
+
+```mermaid
+xychart-beta
+    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    x-axis ["Drifted", "Silent drift", "Fully stable"]
+    y-axis "Packages" 0 --> 16
+    bar [14, 11, 7]
+```
+
+```mermaid
+xychart-beta
+    title "Where the drift hides (packages)"
+    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
+    y-axis "Packages" 0 --> 8
+    bar [6, 6, 2, 3]
+```
+
+ Happy
 paths are stable; drift hides in error messages, defaults and
 rendering. Silent is not the same as undocumented: of 6 localized
 drifts, 4 were in changelogs, 1 vaguely, 1 (click 8.4.0) not at all —

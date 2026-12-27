@@ -28,7 +28,23 @@ sit downstream of these changes.
 
 This study asks, with execution as the instrument:
 
-- **RQ1.** How often does observable behavior drift between versions of
+- ```mermaid
+xychart-beta
+    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    x-axis ["Drifted", "Silent drift", "Fully stable"]
+    y-axis "Packages" 0 --> 16
+    bar [14, 11, 7]
+```
+
+```mermaid
+xychart-beta
+    title "Where the drift hides (packages)"
+    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
+    y-axis "Packages" 0 --> 8
+    bar [6, 6, 2, 3]
+```
+
+**RQ1.** How often does observable behavior drift between versions of
   popular packages, within probe coverage?
 - **RQ2.** What fraction of drift is silent (no prior deprecation
   warning, and — work in progress — no changelog entry)?
@@ -80,6 +96,22 @@ checked per localized drift (Section 4.3).
 | pyyaml | 6.0 → 6.0.2 → 6.0.5 | 2021 uninstallable on Python 3.12; else none | installability |
 | numpy | 1.26.0* → 2.1.3 → 2.5.5 | NEP 50 overflow, scalar repr, ndim>0 removal | partly warned |
 | pandas | 2.1.3* → 2.2.3 → 3.1.2 | string dtype `object` → `str`; warned removals | dtype silent |
+
+```mermaid
+xychart-beta
+    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    x-axis ["Drifted", "Silent drift", "Fully stable"]
+    y-axis "Packages" 0 --> 16
+    bar [14, 11, 7]
+```
+
+```mermaid
+xychart-beta
+    title "Where the drift hides (packages)"
+    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
+    y-axis "Packages" 0 --> 8
+    bar [6, 6, 2, 3]
+```
 
 **RQ1.** 14 of 21 packages drifted within probe coverage — a lower
 bound, since probes cover a fraction of each API.
