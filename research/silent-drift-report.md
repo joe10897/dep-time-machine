@@ -28,23 +28,7 @@ sit downstream of these changes.
 
 This study asks, with execution as the instrument:
 
-- ```mermaid
-xychart-beta
-    title "Silent Drift pilot: 21 packages, 2021 to 2026"
-    x-axis ["Drifted", "Silent drift", "Fully stable"]
-    y-axis "Packages" 0 --> 16
-    bar [14, 11, 7]
-```
-
-```mermaid
-xychart-beta
-    title "Where the drift hides (packages)"
-    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
-    y-axis "Packages" 0 --> 8
-    bar [6, 6, 2, 3]
-```
-
-**RQ1.** How often does observable behavior drift between versions of
+- **RQ1.** How often does observable behavior drift between versions of
   popular packages, within probe coverage?
 - **RQ2.** What fraction of drift is silent (no prior deprecation
   warning, and — work in progress — no changelog entry)?
