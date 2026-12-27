@@ -2,6 +2,7 @@
 
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/dep-time-machine)](https://pypi.org/project/dep-time-machine/)
 [![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-green)](https://github.com/joe10897/dep-time-machine)
 
 ![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
@@ -20,8 +21,6 @@ No Docker. Stdlib only. One command.
 uvx dep-time-machine run --snippet examples/demo.py --eras examples/eras.json
 # or: pipx run dep-time-machine run --snippet examples/demo.py --eras examples/eras.json
 ```
-
-> **The study behind the tool:** we ran probes under 2021 / 2024 / 2026 versions of 21 popular Python packages — 14 drifted, 11 of them silently (no deprecation warning first). Data, probes and exact-version localization: [`research/`](research/README.md).
 
 New here? Star the repo, try a demo, and if you want to build with us, see [Contributing](#contributing--developers-welcome) — first-time contributors are very welcome.
 
