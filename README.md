@@ -100,6 +100,31 @@ xychart-beta
     bar [14, 11, 7]
 ```
 
+```mermaid
+xychart-beta
+    title "Where the drift hides (packages)"
+    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
+    y-axis "Packages" 0 --> 8
+    bar [6, 6, 2, 3]
+```
+
+```mermaid
+xychart-beta
+    title "Drift rate by version bump (110 sampled pairs, 10 packages)"
+    x-axis ["Major 2/17", "Minor 13/60", "Patch 0/33"]
+    y-axis "Drift %" 0 --> 30
+    bar [11.8, 21.7, 0]
+```
+
+| Metric | Value |
+| --- | --- |
+| Packages measured | 21 |
+| Probes | ~140 |
+| Drifted / silent | 14 / 11 |
+| Localized drifts | 21 (11 documented, 8 vague, 2 undocumented, 0 warned) |
+| Multi-version drift rate | 13.6% (patch 0%, minor 21.7%) |
+| Static API prediction | Spearman rho 0.36-0.60 (weak) |
+
 **14 of 21 packages drifted; 11 drifted silently** — no deprecation
 warning preceded the change. Happy paths were uniformly stable; drift
 concentrated in error messages, defaults and rendering: redis's pool
