@@ -33,7 +33,7 @@ from pathlib import Path
 # Era names become directory names, so keep them to a safe alphabet:
 # no path separators, no "..", no leading dot or dash.
 _ERA_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
-_ERA_KEYS = {"name", "packages", "label"}
+_ERA_KEYS = {"name", "packages", "label", "python"}
 
 
 @dataclass
@@ -43,6 +43,7 @@ class Era:
     name: str
     packages: list[str] = field(default_factory=list)
     label: str = ""
+    python: str = ""  # e.g. "3.11"; empty = host interpreter
 
     @property
     def display(self) -> str:
@@ -97,7 +98,10 @@ def _validate_era(raw: object, index: int, path: Path) -> Era:
     label = raw.get("label", "")
     if not isinstance(label, str):
         raise ValueError(f"{where} ({name}): 'label' must be a string")
-    return Era(name=name, packages=list(packages), label=label)
+    python = raw.get("python", "")
+    if not isinstance(python, str) or (python and not all(c.isdigit() or c == "." for c in python)):
+        raise ValueError(f"{where} ({name}): 'python' must look like '3.11', got {python!r}")
+    return Era(name=name, packages=list(packages), label=label, python=python)
 
 
 def _parse_toml_fallback(text: str, path: Path) -> dict:
@@ -211,14 +215,31 @@ def default_cache_dir() -> Path:
     return base / "dep-time-machine" / "venvs"
 
 
-def _cache_key(packages: list[str]) -> str:
+def _find_python(version: str) -> str | None:
+    """Locate a pythonX.Y interpreter: PATH first, then uv-managed."""
+    import shutil
+
+    if not version:
+        return sys.executable
+    found = shutil.which(f"python{version}")
+    if found:
+        return found
+    uv = shutil.which("uv")
+    if uv:
+        proc = subprocess.run([uv, "python", "find", version], capture_output=True, text=True, timeout=60)
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip()
+    return None
+
+
+def _cache_key(packages: list[str], python: str = "") -> str:
     """Identity of an era environment: interpreter + exact pins."""
-    material = "\n".join([f"python {sys.version_info.major}.{sys.version_info.minor}", *sorted(packages)])
+    material = "\n".join([f"python {python or f'{sys.version_info.major}.{sys.version_info.minor}'}", *sorted(packages)])
     return hashlib.sha256(material.encode()).hexdigest()[:16]
 
 
-def _cached_venv(cache_dir: Path, packages: list[str]) -> Path | None:
-    venv = cache_dir / _cache_key(packages)
+def _cached_venv(cache_dir: Path, packages: list[str], python: str = "") -> Path | None:
+    venv = cache_dir / _cache_key(packages, python)
     marker = venv / ".deptime-complete.json"
     if marker.exists() and _venv_python(venv).exists():
         return venv
@@ -249,7 +270,7 @@ def run_era(
     result = EraResult(era=era.display, packages_requested=list(era.packages))
     cache_path = Path(cache_dir) if cache_dir else default_cache_dir()
     if use_cache and not workdir:
-        hit = _cached_venv(cache_path, era.packages)
+        hit = _cached_venv(cache_path, era.packages, era.python)
         if hit is not None:
             result.cached = True
             return _run_snippet_in_venv(result, hit, snippet, timeout=timeout, capture_result=capture_result)
@@ -266,7 +287,14 @@ def run_era(
     try:
         # 1. Fresh venv for this era.
         try:
-            proc = _run([sys.executable, "-m", "venv", str(venv)], timeout=120)
+            interpreter = _find_python(era.python)
+            if interpreter is None:
+                result.install_error = (
+                    f"python{era.python} not found on PATH and uv is unavailable; "
+                    f"install Python {era.python} or uv (uv python install {era.python})"
+                )
+                return result
+            proc = _run([interpreter, "-m", "venv", str(venv)], timeout=120)
         except subprocess.TimeoutExpired:
             result.install_error = "venv creation timed out after 120s"
             return result
@@ -306,7 +334,7 @@ def run_era(
         if use_cache and not workdir and not keep_venv:
             try:
                 cache_path.mkdir(parents=True, exist_ok=True)
-                dest = cache_path / _cache_key(era.packages)
+                dest = cache_path / _cache_key(era.packages, era.python)
                 if not dest.exists():
                     shutil.move(str(venv), str(dest))
                     (dest / ".deptime-complete.json").write_text(

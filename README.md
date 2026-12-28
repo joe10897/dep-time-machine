@@ -3,7 +3,7 @@
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/dep-time-machine)](https://pypi.org/project/dep-time-machine/)
-[![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-green)](https://github.com/joe10897/dep-time-machine)
+[![Version 0.6.0](https://img.shields.io/badge/version-0.6.0-green)](https://github.com/joe10897/dep-time-machine)
 
 ![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
 
@@ -137,6 +137,21 @@ vague, 1 absent — none warned.
 Full study, probes and per-package reports: [`research/`](research/)
 (report: [`research/silent-drift-report.md`](research/silent-drift-report.md)).
 Every row reproduces with one `uvx dep-time-machine run` command.
+
+## Python-version eras
+
+An era can pin the interpreter too — same packages, different Python:
+
+```json
+{"eras": [
+  {"name": "py311", "python": "3.11", "packages": ["click==8.1.7"]},
+  {"name": "py312", "python": "3.12", "packages": ["click==8.1.7"]}
+]}
+```
+
+The interpreter is found on PATH (`python3.11`) or via uv
+(`uv python install 3.11`); a missing interpreter fails that era with
+a clear message, never silently substitutes the host Python.
 
 ## Bisect: which release broke it?
 
@@ -274,7 +289,7 @@ dep-time-machine/
 
 ## MVP scope
 
-This is v0.5.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, venv caching, stdlib only, no Docker. Python-version eras are deliberately out of scope for now.
+This is v0.6.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, venv caching, stdlib only, no Docker. Python-version eras are deliberately out of scope for now.
 
 ## For coding agents
 

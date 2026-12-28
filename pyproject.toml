@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dep-time-machine"
-version = "0.5.0"
+version = "0.6.0"
 description = "Run the same Python snippet under different dependency versions / eras and diff the behaviour side by side."
 readme = "README.md"
 license = { text = "MIT" }
