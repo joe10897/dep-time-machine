@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v4_0_0",
+      "label": "redis 4.0.0",
+      "packages": [
+        "redis==4.0.0"
+      ]
+    },
+    {
+      "name": "v4_3_0",
+      "label": "redis 4.3.0",
+      "packages": [
+        "redis==4.3.0"
+      ]
+    },
+    {
+      "name": "v4_3_5",
+      "label": "redis 4.3.5",
+      "packages": [
+        "redis==4.3.5"
+      ]
+    },
+    {
+      "name": "v4_5_4",
+      "label": "redis 4.5.4",
+      "packages": [
+        "redis==4.5.4"
+      ]
+    },
+    {
+      "name": "v5_0_1",
+      "label": "redis 5.0.1",
+      "packages": [
+        "redis==5.0.1"
+      ]
+    },
+    {
+      "name": "v5_0_3",
+      "label": "redis 5.0.3",
+      "packages": [
+        "redis==5.0.3"
+      ]
+    },
+    {
+      "name": "v5_0_8",
+      "label": "redis 5.0.8",
+      "packages": [
+        "redis==5.0.8"
+      ]
+    },
+    {
+      "name": "v5_2_1",
+      "label": "redis 5.2.1",
+      "packages": [
+        "redis==5.2.1"
+      ]
+    },
+    {
+      "name": "v6_3_0",
+      "label": "redis 6.3.0",
+      "packages": [
+        "redis==6.3.0"
+      ]
+    },
+    {
+      "name": "v7_1_1",
+      "label": "redis 7.1.1",
+      "packages": [
+        "redis==7.1.1"
+      ]
+    },
+    {
+      "name": "v8_0_1",
+      "label": "redis 8.0.1",
+      "packages": [
+        "redis==8.0.1"
+      ]
+    },
+    {
+      "name": "v8_2_1",
+      "label": "redis 8.2.1",
+      "packages": [
+        "redis==8.2.1"
+      ]
+    }
+  ]
+}

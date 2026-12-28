@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v10_0_0",
+      "label": "pillow 10.0.0",
+      "packages": [
+        "pillow==10.0.0"
+      ]
+    },
+    {
+      "name": "v10_1_0",
+      "label": "pillow 10.1.0",
+      "packages": [
+        "pillow==10.1.0"
+      ]
+    },
+    {
+      "name": "v10_2_0",
+      "label": "pillow 10.2.0",
+      "packages": [
+        "pillow==10.2.0"
+      ]
+    },
+    {
+      "name": "v10_4_0",
+      "label": "pillow 10.4.0",
+      "packages": [
+        "pillow==10.4.0"
+      ]
+    },
+    {
+      "name": "v11_0_0",
+      "label": "pillow 11.0.0",
+      "packages": [
+        "pillow==11.0.0"
+      ]
+    },
+    {
+      "name": "v11_1_0",
+      "label": "pillow 11.1.0",
+      "packages": [
+        "pillow==11.1.0"
+      ]
+    },
+    {
+      "name": "v11_2_1",
+      "label": "pillow 11.2.1",
+      "packages": [
+        "pillow==11.2.1"
+      ]
+    },
+    {
+      "name": "v11_3_0",
+      "label": "pillow 11.3.0",
+      "packages": [
+        "pillow==11.3.0"
+      ]
+    },
+    {
+      "name": "v12_0_0",
+      "label": "pillow 12.0.0",
+      "packages": [
+        "pillow==12.0.0"
+      ]
+    },
+    {
+      "name": "v12_2_0",
+      "label": "pillow 12.2.0",
+      "packages": [
+        "pillow==12.2.0"
+      ]
+    },
+    {
+      "name": "v12_3_0",
+      "label": "pillow 12.3.0",
+      "packages": [
+        "pillow==12.3.0"
+      ]
+    },
+    {
+      "name": "v13_0_0",
+      "label": "pillow 13.0.0",
+      "packages": [
+        "pillow==13.0.0"
+      ]
+    }
+  ]
+}

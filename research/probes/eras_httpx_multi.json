@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v0_17_0",
+      "label": "httpx 0.17.0",
+      "packages": [
+        "httpx==0.17.0"
+      ]
+    },
+    {
+      "name": "v0_19_0",
+      "label": "httpx 0.19.0",
+      "packages": [
+        "httpx==0.19.0"
+      ]
+    },
+    {
+      "name": "v0_22_0",
+      "label": "httpx 0.22.0",
+      "packages": [
+        "httpx==0.22.0"
+      ]
+    },
+    {
+      "name": "v0_23_1",
+      "label": "httpx 0.23.1",
+      "packages": [
+        "httpx==0.23.1"
+      ]
+    },
+    {
+      "name": "v0_24_0",
+      "label": "httpx 0.24.0",
+      "packages": [
+        "httpx==0.24.0"
+      ]
+    },
+    {
+      "name": "v0_25_1",
+      "label": "httpx 0.25.1",
+      "packages": [
+        "httpx==0.25.1"
+      ]
+    },
+    {
+      "name": "v0_27_0",
+      "label": "httpx 0.27.0",
+      "packages": [
+        "httpx==0.27.0"
+      ]
+    },
+    {
+      "name": "v0_27_1",
+      "label": "httpx 0.27.1",
+      "packages": [
+        "httpx==0.27.1"
+      ]
+    },
+    {
+      "name": "v0_27_2",
+      "label": "httpx 0.27.2",
+      "packages": [
+        "httpx==0.27.2"
+      ]
+    },
+    {
+      "name": "v0_28_0",
+      "label": "httpx 0.28.0",
+      "packages": [
+        "httpx==0.28.0"
+      ]
+    },
+    {
+      "name": "v0_28_1",
+      "label": "httpx 0.28.1",
+      "packages": [
+        "httpx==0.28.1"
+      ]
+    },
+    {
+      "name": "v0_29_0",
+      "label": "httpx 0.29.0",
+      "packages": [
+        "httpx==0.29.0"
+      ]
+    }
+  ]
+}

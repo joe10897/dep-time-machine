@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v9_6_2",
+      "label": "rich 9.6.2",
+      "packages": [
+        "rich==9.6.2"
+      ]
+    },
+    {
+      "name": "v10_5_0",
+      "label": "rich 10.5.0",
+      "packages": [
+        "rich==10.5.0"
+      ]
+    },
+    {
+      "name": "v10_16_1",
+      "label": "rich 10.16.1",
+      "packages": [
+        "rich==10.16.1"
+      ]
+    },
+    {
+      "name": "v12_4_4",
+      "label": "rich 12.4.4",
+      "packages": [
+        "rich==12.4.4"
+      ]
+    },
+    {
+      "name": "v13_0_0",
+      "label": "rich 13.0.0",
+      "packages": [
+        "rich==13.0.0"
+      ]
+    },
+    {
+      "name": "v13_4_0",
+      "label": "rich 13.4.0",
+      "packages": [
+        "rich==13.4.0"
+      ]
+    },
+    {
+      "name": "v13_7_0",
+      "label": "rich 13.7.0",
+      "packages": [
+        "rich==13.7.0"
+      ]
+    },
+    {
+      "name": "v13_7_1",
+      "label": "rich 13.7.1",
+      "packages": [
+        "rich==13.7.1"
+      ]
+    },
+    {
+      "name": "v13_9_4",
+      "label": "rich 13.9.4",
+      "packages": [
+        "rich==13.9.4"
+      ]
+    },
+    {
+      "name": "v14_0_0",
+      "label": "rich 14.0.0",
+      "packages": [
+        "rich==14.0.0"
+      ]
+    },
+    {
+      "name": "v14_2_0",
+      "label": "rich 14.2.0",
+      "packages": [
+        "rich==14.2.0"
+      ]
+    },
+    {
+      "name": "v15_0_0",
+      "label": "rich 15.0.0",
+      "packages": [
+        "rich==15.0.0"
+      ]
+    }
+  ]
+}

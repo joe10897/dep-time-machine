@@ -21,8 +21,9 @@ Dependency upgrades break code in two ways. Interface breaks (removed
 or renamed APIs) are visible to static analysis and increasingly well
 measured. Behavioral breaks — same interface, different runtime
 behavior — are not: an error message reworded, a default flipped, an
-encoding changed. Prior work estimates only ~27.7% of behavioral
-breaking changes are documented. Tests that assert on messages,
+encoding changed. Mostafa et al. found only ~27.7% of behavioral breaking changes in
+Java libraries were documented; whether Python differs is part of
+what we measure. Tests that assert on messages,
 snapshots that capture rendering, and clients that parse headers all
 sit downstream of these changes.
 
@@ -117,17 +118,40 @@ with no warning in any measured era. flask's redirect `Location`
 went from absolute to relative — spec-compliant either way, observable
 to every client.
 
-## 4. Work in progress
+## 4. Extended results
 
-1. **Scale:** expanding to 20+ packages (django, fastapi, redis,
-   boto3, openai, langchain-core, celery, pillow, …).
-2. **Localization:** bisecting each drift to the exact introducing
-   version (cache makes this cheap).
-3. **Documentation check:** for each localized drift, was it in the
-   changelog?
-4. **Static cross-check (RQ4):** correlate with public API-diff data.
+**Multi-version rate.** For 10 packages we ran probes across 12
+versions each (110 consecutive sampled pairs): 15 pairs drifted
+(13.6%). By bump type: major 2/17 (11.8%), minor 13/60 (21.7%),
+**patch 0/33 (0%)**. Semver holds at patch level in this sample;
+drift is a minor-release phenomenon. Sampled pairs are not adjacent
+releases, so per-pair rates upper-bound per-release rates.
+(`multi-version-results.md`)
 
-## 5. Threats to validity
+**Changelog audit.** Across 21 localized drifts: 11 documented,
+8 vague, 2 undocumented. The modal failure is *vague*: maintainers
+document the feature but not the observable message/default change
+(e.g. typer "Update metavar printing"). Undocumented: click 8.4.0
+error quotes, and langchain-core 0.1.5 — a patch release — flipping
+its JSON parser from swallowing errors to raising. None of the 21
+was preceded by a deprecation warning. (`changelog-audit.md`,
+`drift-localization.md`)
+
+**RQ4: static prediction.** Top-level API-surface churn correlates
+weakly with behavioral drift (Spearman rho = 0.36, 40 era pairs);
+9 of 23 drifting pairs removed nothing at top level. Against the
+PyPI API Drift dataset (17 covered pairs), rho = 0.60, but pandas
+shows 418 breaking symbols with no behavioral drift while httpx
+flipped encoding with 7. Static diff is a risk signal, not a
+substitute for execution. (`rq4-static-vs-behavioral.md`)
+
+## 5. Work in progress
+
+1. Taxonomy double-labelling with agreement statistics.
+2. Expanding multi-version measurement beyond 10 packages.
+3. Agent migration-repair experiment (report vs no report).
+
+## 6. Threats to validity
 
 - **Probe coverage** is partial and happy-path-leaning; all rates are
   lower bounds.
@@ -139,7 +163,7 @@ to every client.
 - **Popular-package scope:** results may not generalize to the long
   tail, where maintenance is thinner and drift plausibly worse.
 
-## 6. Reproducibility
+## 7. Reproducibility
 
 Every probe and era file is in `research/probes/`; every report in
 `research/pilot-*.md`. Reproduce any row with:
@@ -149,12 +173,9 @@ uvx dep-time-machine run --snippet research/probes/click_probe.py \
   --eras research/probes/eras_click.json --normalize
 ```
 
-## References (to complete)
+## References
 
-- PyPI API Drift dataset and VersionProbe benchmark (static API
-  changes, 1,872 libraries).
-- BBCFixer / BBCBench: differential execution for behavioral breaking
-  change repair.
-- POLLUX (FSE 2016): differential execution at binary level.
-- Mostafa et al.: documented fraction of behavioral breaking changes.
-- LLM SDK breaking-change empirical study (35.5% vs 21.7%).
+Verified citations and BibTeX: `related-work.md` (10 works:
+PyPI API Drift, BBCFixer/BBCBench, POLLUX, Mostafa et al., LLM SDK
+study, Raemaekers et al., Ochoa et al., Kong et al., Rombaut et al.,
+Di Lauro et al.).

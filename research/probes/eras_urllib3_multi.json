@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v1_26_3",
+      "label": "urllib3 1.26.3",
+      "packages": [
+        "urllib3==1.26.3"
+      ]
+    },
+    {
+      "name": "v1_26_7",
+      "label": "urllib3 1.26.7",
+      "packages": [
+        "urllib3==1.26.7"
+      ]
+    },
+    {
+      "name": "v1_26_9",
+      "label": "urllib3 1.26.9",
+      "packages": [
+        "urllib3==1.26.9"
+      ]
+    },
+    {
+      "name": "v1_26_12",
+      "label": "urllib3 1.26.12",
+      "packages": [
+        "urllib3==1.26.12"
+      ]
+    },
+    {
+      "name": "v1_26_15",
+      "label": "urllib3 1.26.15",
+      "packages": [
+        "urllib3==1.26.15"
+      ]
+    },
+    {
+      "name": "v2_0_6",
+      "label": "urllib3 2.0.6",
+      "packages": [
+        "urllib3==2.0.6"
+      ]
+    },
+    {
+      "name": "v2_2_1",
+      "label": "urllib3 2.2.1",
+      "packages": [
+        "urllib3==2.2.1"
+      ]
+    },
+    {
+      "name": "v2_2_3",
+      "label": "urllib3 2.2.3",
+      "packages": [
+        "urllib3==2.2.3"
+      ]
+    },
+    {
+      "name": "v2_4_0",
+      "label": "urllib3 2.4.0",
+      "packages": [
+        "urllib3==2.4.0"
+      ]
+    },
+    {
+      "name": "v2_6_0",
+      "label": "urllib3 2.6.0",
+      "packages": [
+        "urllib3==2.6.0"
+      ]
+    },
+    {
+      "name": "v2_7_0",
+      "label": "urllib3 2.7.0",
+      "packages": [
+        "urllib3==2.7.0"
+      ]
+    },
+    {
+      "name": "v2_8_1",
+      "label": "urllib3 2.8.1",
+      "packages": [
+        "urllib3==2.8.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1743 @@
+{
+ "pydantic": {
+  "module": "pydantic",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "pydantic==1.10.13"
+    ],
+    "public_names": 208
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "pydantic==2.11.0"
+    ],
+    "public_names": 148
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "pydantic==2.14.4"
+    ],
+    "public_names": 152
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "AfterValidator",
+     "AliasChoices",
+     "AliasGenerator",
+     "AliasPath",
+     "AllowInfNan",
+     "AnyWebsocketUrl",
+     "AwareDatetime",
+     "Base64Bytes",
+     "Base64Encoder",
+     "Base64Str",
+     "Base64UrlBytes",
+     "Base64UrlStr",
+     "BeforeValidator",
+     "ClickHouseDsn",
+     "Discriminator",
+     "EncodedBytes",
+     "EncodedStr",
+     "EncoderProtocol",
+     "FailFast",
+     "FieldSerializationInfo",
+     "FtpUrl",
+     "FutureDatetime",
+     "GetCoreSchemaHandler",
+     "GetJsonSchemaHandler",
+     "GetPydanticSchema",
+     "ImportString",
+     "InstanceOf",
+     "JsonValue",
+     "MariaDBDsn",
+     "ModelWrapValidatorHandler",
+     "MySQLDsn",
+     "NaiveDatetime",
+     "NatsDsn",
+     "NewPath",
+     "OnErrorOmit",
+     "PastDatetime",
+     "PlainSerializer",
+     "PlainValidator",
+     "PydanticDeprecatedSince20",
+     "PydanticDeprecatedSince210",
+     "PydanticDeprecatedSince211",
+     "PydanticDeprecatedSince26",
+     "PydanticDeprecatedSince29",
+     "PydanticDeprecationWarning",
+     "PydanticErrorCodes",
+     "PydanticExperimentalWarning",
+     "PydanticForbiddenQualifier",
+     "PydanticImportError",
+     "PydanticInvalidForJsonSchema",
+     "PydanticSchemaGenerationError",
+     "PydanticUndefinedAnnotation",
+     "PydanticUserError",
+     "RootModel",
+     "Secret",
+     "SerializationInfo",
+     "SerializeAsAny",
+     "SerializerFunctionWrapHandler",
+     "SkipValidation",
+     "SnowflakeDsn",
+     "SocketPath",
+     "Strict",
+     "StringConstraints",
+     "Tag",
+     "TypeAdapter",
+     "UUID6",
+     "UUID7",
+     "UUID8",
+     "UrlConstraints",
+     "ValidationInfo",
+     "ValidatorFunctionWrapHandler",
+     "WebsocketUrl",
+     "WithJsonSchema",
+     "WrapSerializer",
+     "WrapValidator",
+     "computed_field",
+     "field_serializer",
+     "field_validator",
+     "model_serializer",
+     "model_validator",
+     "validate_call",
+     "with_config"
+    ],
+    "removed": [
+     "AnyStrMaxLengthError",
+     "AnyStrMinLengthError",
+     "ArbitraryTypeError",
+     "BaseSettings",
+     "BoolError",
+     "BytesError",
+     "CallableError",
+     "ClassError",
+     "ColorError",
+     "ConfigError",
+     "ConstrainedBytes",
+     "ConstrainedDate",
+     "ConstrainedDecimal",
+     "ConstrainedFloat",
+     "ConstrainedFrozenSet",
+     "ConstrainedInt",
+     "ConstrainedList",
+     "ConstrainedSet",
+     "ConstrainedStr",
+     "DataclassTypeError",
+     "DateError",
+     "DateNotInTheFutureError",
+     "DateNotInThePastError",
+     "DateTimeError",
+     "DecimalError",
+     "DecimalIsNotFiniteError",
+     "DecimalMaxDigitsError",
+     "DecimalMaxPlacesError",
+     "DecimalWholeDigitsError",
+     "DictError",
+     "DurationError",
+     "EmailError",
+     "EnumError",
+     "EnumMemberError",
+     "ExtraError",
+     "FloatError",
+     "FrozenSetError",
+     "FrozenSetMaxLengthError",
+     "FrozenSetMinLengthError",
+     "HashableError",
+     "IPv4AddressError",
+     "IPv4InterfaceError",
+     "IPv4NetworkError",
+     "IPv6AddressError",
+     "IPv6InterfaceError",
+     "IPv6NetworkError",
+     "IPvAnyAddressError",
+     "IPvAnyInterfaceError",
+     "IPvAnyNetworkError",
+     "IntEnumError",
+     "IntegerError",
+     "InvalidByteSize",
+     "InvalidByteSizeUnit",
+     "InvalidDiscriminator",
+     "InvalidLengthForBrand",
+     "JsonError",
+     "JsonTypeError",
+     "JsonWrapper",
+     "ListError",
+     "ListMaxLengthError",
+     "ListMinLengthError",
+     "ListUniqueItemsError",
+     "LuhnValidationError",
+     "MissingDiscriminator",
+     "MissingError",
+     "NoneBytes",
+     "NoneIsAllowedError",
+     "NoneIsNotAllowedError",
+     "NoneStr",
+     "NoneStrBytes",
+     "NotDigitError",
+     "NotNoneError",
+     "NumberNotGeError",
+     "NumberNotGtError",
+     "NumberNotLeError",
+     "NumberNotLtError",
+     "NumberNotMultipleError",
+     "PathError",
+     "PathNotADirectoryError",
+     "PathNotAFileError",
+     "PathNotExistsError",
+     "PatternError",
+     "Protocol",
+     "PyObject",
+     "PyObjectError",
+     "PydanticTypeError",
+     "PydanticValueError",
+     "Required",
+     "SecretField",
+     "SequenceError",
+     "SetError",
+     "SetMaxLengthError",
+     "SetMinLengthError",
+     "StrBytes",
+     "StrError",
+     "StrRegexError",
+     "StrictBoolError",
+     "SubclassError",
+     "TimeError",
+     "TupleError",
+     "TupleLengthError",
+     "UUIDError",
+     "UUIDVersionError",
+     "UrlError",
+     "UrlExtraError",
+     "UrlHostError",
+     "UrlHostTldError",
+     "UrlPortError",
+     "UrlSchemeError",
+     "UrlSchemePermittedError",
+     "UrlUserInfoError",
+     "WrongConstantError",
+     "annotated_types",
+     "class_validators",
+     "color",
+     "compiled",
+     "config",
+     "create_model_from_namedtuple",
+     "create_model_from_typeddict",
+     "datetime_parse",
+     "decorator",
+     "env_settings",
+     "error_wrappers",
+     "errors",
+     "fields",
+     "json",
+     "main",
+     "networks",
+     "parse",
+     "parse_file_as",
+     "parse_raw_as",
+     "schema",
+     "stricturl",
+     "tools",
+     "types",
+     "typing",
+     "utils",
+     "validate_arguments",
+     "validate_model",
+     "validators",
+     "version"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "MISSING",
+     "PydanticDeprecatedSince212",
+     "PydanticDeprecatedSince214",
+     "ValidateAs"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "requests": {
+  "module": "requests",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "requests==2.26.0"
+    ],
+    "public_names": 47
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "requests==2.32.3"
+    ],
+    "public_names": 48
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "requests==2.34.2"
+    ],
+    "public_names": 49
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "JSONDecodeError"
+    ],
+    "removed": [],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "annotations"
+    ],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "click": {
+  "module": "click",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "click==8.0.3"
+    ],
+    "public_names": 76
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "click==8.1.7"
+    ],
+    "public_names": 74
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "click==8.5.1"
+    ],
+    "public_names": 74
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [],
+    "removed": [
+     "get_os_args",
+     "get_terminal_size"
+    ],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "NoSuchCommand",
+     "ParameterSource",
+     "annotations",
+     "custom_version_option",
+     "get_pager_file"
+    ],
+    "removed": [
+     "BaseCommand",
+     "MultiCommand",
+     "OptionParser",
+     "get_binary_stream",
+     "get_text_stream"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "flask": {
+  "module": "flask",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "flask==2.0.2",
+     "werkzeug==2.0.3"
+    ],
+    "public_names": 55
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "flask==3.0.3"
+    ],
+    "public_names": 55
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "flask==3.1.3"
+    ],
+    "public_names": 55
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "annotations",
+     "sansio",
+     "stream_template",
+     "stream_template_string",
+     "t"
+    ],
+    "removed": [
+     "Markup",
+     "escape",
+     "safe_join",
+     "scaffold",
+     "signals_available"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "httpx": {
+  "module": "httpx",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "httpx==0.21.1"
+    ],
+    "public_names": 65
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "httpx==0.27.2"
+    ],
+    "public_names": 66
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "httpx==0.29.0"
+    ],
+    "public_names": 67
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "NetRCAuth"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "FunctionAuth"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "rich": {
+  "module": "rich",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "rich==10.16.1"
+    ],
+    "public_names": 12
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "rich==13.9.4"
+    ],
+    "public_names": 13
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "rich==15.0.0"
+    ],
+    "public_names": 13
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "Union"
+    ],
+    "removed": [],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "typer": {
+  "module": "typer",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "typer==0.4.0",
+     "click==8.0.3"
+    ],
+    "public_names": 39
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "typer==0.15.1",
+     "click==8.1.7"
+    ],
+    "public_names": 40
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "typer==0.30.1"
+    ],
+    "public_names": 35
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "rich_utils"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "TyperException",
+     "exceptions"
+    ],
+    "removed": [
+     "clear",
+     "echo_via_pager",
+     "edit",
+     "open_file",
+     "pause",
+     "rich_utils",
+     "unstyle"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "sqlalchemy": {
+  "module": "sqlalchemy",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "sqlalchemy==1.4.29"
+    ],
+    "public_names": 139
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "sqlalchemy==2.0.36"
+    ],
+    "public_names": 264
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "sqlalchemy==2.1.10"
+    ],
+    "public_names": 281
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "AdaptedConnection",
+     "Alias",
+     "AliasedReturnsRows",
+     "Any",
+     "AssertionPool",
+     "AsyncAdaptedQueuePool",
+     "BaseDDLElement",
+     "BaseRow",
+     "BinaryExpression",
+     "BindParameter",
+     "BindTyping",
+     "BooleanClauseList",
+     "CTE",
+     "CacheKey",
+     "Case",
+     "Cast",
+     "ChunkedIteratorResult",
+     "ClauseElement",
+     "ClauseList",
+     "CollectionAggregate",
+     "ColumnClause",
+     "ColumnCollection",
+     "ColumnElement",
+     "ColumnExpressionArgument",
+     "ColumnOperators",
+     "Compiled",
+     "CompoundSelect",
+     "Connection",
+     "CreateEnginePlugin",
+     "CursorResult",
+     "DDLElement",
+     "DOUBLE",
+     "DOUBLE_PRECISION",
+     "Delete",
+     "Dialect",
+     "Double",
+     "Engine",
+     "ExceptionContext",
+     "Executable",
+     "ExecutableDDLElement",
+     "ExecutionContext",
+     "Exists",
+     "Extract",
+     "FallbackAsyncAdaptedQueuePool",
+     "False_",
+     "FromClause",
+     "FromGrouping",
+     "FrozenResult",
+     "Function",
+     "FunctionElement",
+     "FunctionFilter",
+     "GenerativeSelect",
+     "Grouping",
+     "HasCTE",
+     "HasPrefixes",
+     "HasSuffixes",
+     "Insert",
+     "Inspector",
+     "IteratorResult",
+     "Join",
+     "Label",
+     "LambdaElement",
+     "Lateral",
+     "MappingResult",
+     "MergedResult",
+     "NestedTransaction",
+     "NotNullable",
+     "Null",
+     "NullPool",
+     "Nullable",
+     "Operators",
+     "Over",
+     "Pool",
+     "PoolProxiedConnection",
+     "PoolResetState",
+     "QueuePool",
+     "ReleaseSavepointClause",
+     "Result",
+     "ResultProxy",
+     "ReturnsRows",
+     "RollbackToSavepointClause",
+     "RootTransaction",
+     "Row",
+     "RowMapping",
+     "SQLColumnExpression",
+     "SavepointClause",
+     "ScalarResult",
+     "ScalarSelect",
+     "Select",
+     "SelectBase",
+     "SelectLabelStyle",
+     "Selectable",
+     "SingletonThreadPool",
+     "StatementLambdaElement",
+     "StaticPool",
+     "Subquery",
+     "TableClause",
+     "TableSample",
+     "TableValuedAlias",
+     "TextAsFrom",
+     "TextClause",
+     "TextualSelect",
+     "Transaction",
+     "True_",
+     "TryCast",
+     "Tuple",
+     "TwoPhaseTransaction",
+     "TypeClause",
+     "TypeCoerce",
+     "TypeCompiler",
+     "URL",
+     "UUID",
+     "UnaryExpression",
+     "Update",
+     "UpdateBase",
+     "Uuid",
+     "Values",
+     "ValuesBase",
+     "Visitable",
+     "WithinGroup",
+     "annotations",
+     "bitwise_not",
+     "create_pool_from_url",
+     "cte",
+     "custom_op",
+     "cyextension",
+     "insert_sentinel",
+     "label",
+     "make_url",
+     "quoted_name",
+     "result_tuple",
+     "try_cast"
+    ],
+    "removed": [
+     "ThreadLocalMetaData",
+     "cimmutabledict",
+     "cprocessors",
+     "cresultproxy",
+     "events",
+     "processors",
+     "subquery"
+    ],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "AggregateOrderBy",
+     "CheckFirst",
+     "CreateTable",
+     "CreateTableAs",
+     "CreateView",
+     "DropTable",
+     "DropView",
+     "ForeignKeyTarget",
+     "FrameClause",
+     "FrameClauseType",
+     "Named",
+     "NumericCommon",
+     "OrderByList",
+     "TString",
+     "TableValuedColumn",
+     "TypedColumns",
+     "aggregate_order_by",
+     "from_dml_column",
+     "tstring"
+    ],
+    "removed": [
+     "FallbackAsyncAdaptedQueuePool",
+     "cyextension"
+    ],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "pytest": {
+  "module": "pytest",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "pytest==6.2.5"
+    ],
+    "public_names": 55
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "pytest==8.3.4"
+    ],
+    "public_names": 80
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "pytest==9.2.0"
+    ],
+    "public_names": 91
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "CallInfo",
+     "CollectReport",
+     "Config",
+     "Dir",
+     "Directory",
+     "DoctestItem",
+     "ExceptionInfo",
+     "FixtureDef",
+     "HookRecorder",
+     "LineMatcher",
+     "Mark",
+     "MarkDecorator",
+     "MarkGenerator",
+     "Metafunc",
+     "OptionGroup",
+     "Parser",
+     "PytestPluginManager",
+     "PytestRemovedIn9Warning",
+     "PytestReturnNotNoneWarning",
+     "RecordedHookCall",
+     "RunResult",
+     "Stash",
+     "StashKey",
+     "TestReport",
+     "TestShortLogReport",
+     "annotations",
+     "version_tuple"
+    ],
+    "removed": [
+     "Instance",
+     "collect"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "Approx",
+     "HIDDEN_PARAM",
+     "ParameterSet",
+     "PytestApproxDecimalToleranceWarning",
+     "PytestFDWarning",
+     "PytestRemovedIn10Warning",
+     "RaisesExc",
+     "RaisesGroup",
+     "ScopeName",
+     "SubtestReport",
+     "Subtests",
+     "TerminalReporter",
+     "register_fixture"
+    ],
+    "removed": [
+     "PytestRemovedIn9Warning",
+     "PytestUnhandledCoroutineWarning"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "urllib3": {
+  "module": "urllib3",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "urllib3==1.26.7"
+    ],
+    "public_names": 28
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "urllib3==2.3.0"
+    ],
+    "public_names": 31
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "urllib3==2.8.1"
+    ],
+    "public_names": 31
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "BaseHTTPResponse",
+     "HTTPHeaderDict",
+     "annotations",
+     "http2",
+     "ssl",
+     "sys",
+     "typing"
+    ],
+    "removed": [
+     "absolute_import",
+     "contrib",
+     "get_host",
+     "packages"
+    ],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "pyyaml": {
+  "module": "yaml",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "pyyaml==6.0"
+    ],
+    "public_names": null
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "pyyaml==6.0.2"
+    ],
+    "public_names": 104
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "pyyaml==6.0.5"
+    ],
+    "public_names": 104
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": null,
+    "removed": null,
+    "behavioral_drift": null
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "numpy": {
+  "module": "numpy",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "numpy==1.26.0"
+    ],
+    "public_names": 556
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "numpy==2.1.3"
+    ],
+    "public_names": 497
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "numpy==2.5.5"
+    ],
+    "public_names": 496
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "acos",
+     "acosh",
+     "asin",
+     "asinh",
+     "astype",
+     "atan",
+     "atan2",
+     "atanh",
+     "bitwise_count",
+     "bitwise_invert",
+     "bitwise_left_shift",
+     "bitwise_right_shift",
+     "bool",
+     "concat",
+     "core",
+     "cumulative_prod",
+     "cumulative_sum",
+     "f2py",
+     "isdtype",
+     "long",
+     "matrix_transpose",
+     "permute_dims",
+     "pow",
+     "strings",
+     "trapezoid",
+     "typing",
+     "ulong",
+     "unique_all",
+     "unique_counts",
+     "unique_inverse",
+     "unique_values",
+     "unstack",
+     "vecdot"
+    ],
+    "removed": [
+     "ALLOW_THREADS",
+     "BUFSIZE",
+     "CLIP",
+     "DataSource",
+     "ERR_CALL",
+     "ERR_DEFAULT",
+     "ERR_IGNORE",
+     "ERR_LOG",
+     "ERR_PRINT",
+     "ERR_RAISE",
+     "ERR_WARN",
+     "FLOATING_POINT_SUPPORT",
+     "FPE_DIVIDEBYZERO",
+     "FPE_INVALID",
+     "FPE_OVERFLOW",
+     "FPE_UNDERFLOW",
+     "Inf",
+     "Infinity",
+     "MAXDIMS",
+     "MAY_SHARE_BOUNDS",
+     "MAY_SHARE_EXACT",
+     "NAN",
+     "NINF",
+     "NZERO",
+     "NaN",
+     "PINF",
+     "PZERO",
+     "RAISE",
+     "RankWarning",
+     "SHIFT_DIVIDEBYZERO",
+     "SHIFT_INVALID",
+     "SHIFT_OVERFLOW",
+     "SHIFT_UNDERFLOW",
+     "UFUNC_BUFSIZE_DEFAULT",
+     "UFUNC_PYVALS_NAME",
+     "WRAP",
+     "add_docstring",
+     "add_newdoc",
+     "add_newdoc_ufunc",
+     "alltrue",
+     "asfarray",
+     "byte_bounds",
+     "cast",
+     "cfloat",
+     "chararray",
+     "clongfloat",
+     "compare_chararrays",
+     "compat",
+     "complex_",
+     "cumproduct",
+     "deprecate",
+     "deprecate_with_doc",
+     "disp",
+     "fastCopyAndTranspose",
+     "find_common_type",
+     "float_",
+     "format_parser",
+     "get_array_wrap",
+     "geterrobj",
+     "infty",
+     "issctype",
+     "issubclass_",
+     "issubsctype",
+     "kernel_version",
+     "longcomplex",
+     "longfloat",
+     "lookfor",
+     "mat",
+     "maximum_sctype",
+     "msort",
+     "nbytes",
+     "numarray",
+     "obj2sctype",
+     "oldnumeric",
+     "product",
+     "recfromcsv",
+     "recfromtxt",
+     "round_",
+     "safe_eval",
+     "sctype2char",
+     "sctypes",
+     "set_numeric_ops",
+     "set_string_function",
+     "seterrobj",
+     "singlecomplex",
+     "sometrue",
+     "source",
+     "string_",
+     "tracemalloc_domain",
+     "unicode_",
+     "version",
+     "who"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "matvec",
+     "vecmat"
+    ],
+    "removed": [
+     "in1d",
+     "row_stack",
+     "trapz"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "pandas": {
+  "module": "pandas",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "pandas==2.1.3"
+    ],
+    "public_names": 119
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "pandas==2.2.3"
+    ],
+    "public_names": 119
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "pandas==3.1.2"
+    ],
+    "public_names": 120
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "NamedFunc",
+     "col",
+     "read_iceberg"
+    ],
+    "removed": [
+     "read_gbq",
+     "value_counts"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "django": {
+  "module": "django",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "django==4.0"
+    ],
+    "public_names": 4
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "django==5.1.4"
+    ],
+    "public_names": 4
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "django==6.1.4"
+    ],
+    "public_names": 4
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "fastapi": {
+  "module": "fastapi",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "fastapi==0.70.1",
+     "pydantic==1.10.13",
+     "requests==2.26.0"
+    ],
+    "public_names": 38
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "fastapi==0.115.6",
+     "pydantic==2.10.4",
+     "httpx==0.27.2"
+    ],
+    "public_names": 39
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "fastapi==0.168.5",
+     "httpx"
+    ],
+    "public_names": 42
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "WebSocketException"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "middleware",
+     "sse",
+     "telemetry"
+    ],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "redis": {
+  "module": "redis",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "redis==4.1.0"
+    ],
+    "public_names": 41
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "redis==5.2.1"
+    ],
+    "public_names": 48
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "redis==8.2.1"
+    ],
+    "public_names": 75
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "CredentialProvider",
+     "OutOfMemoryError",
+     "UsernamePasswordCredentialProvider",
+     "asyncio",
+     "cache",
+     "credentials",
+     "default_backoff",
+     "typing"
+    ],
+    "removed": [
+     "sys"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "ChannelType",
+     "ClusterKeyspaceNotifications",
+     "CrossSlotTransactionError",
+     "DriverInfo",
+     "EventType",
+     "InvalidPipelineStack",
+     "KeyNotification",
+     "KeyeventChannel",
+     "KeyspaceChannel",
+     "KeyspaceNotifications",
+     "KeyspaceNotificationsInterface",
+     "KeyspaceWorkerThread",
+     "MaxClientsReachedError",
+     "MaxConnectionsError",
+     "RedisClusterException",
+     "SubkeyeventChannel",
+     "SubkeyspaceChannel",
+     "SubkeyspaceeventChannel",
+     "SubkeyspaceitemChannel",
+     "Subscription",
+     "auth",
+     "driver_info",
+     "event",
+     "get_channel_type",
+     "himport",
+     "keyspace_notifications",
+     "maint_notifications",
+     "observability"
+    ],
+    "removed": [
+     "metadata"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "boto3": {
+  "module": "boto3",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "boto3==1.20.26"
+    ],
+    "public_names": 14
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "boto3==1.35.90"
+    ],
+    "public_names": 14
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "boto3==1.45.8"
+    ],
+    "public_names": 14
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "openai": {
+  "module": "openai",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "openai==0.11.5"
+    ],
+    "public_names": 33
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "openai==1.58.1"
+    ],
+    "public_names": 92
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "openai==3.76.1"
+    ],
+    "public_names": 133
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "APIConnectionError",
+     "APIResponse",
+     "APIResponseValidationError",
+     "APIStatusError",
+     "APITimeoutError",
+     "AssistantEventHandler",
+     "AsyncAPIResponse",
+     "AsyncAssistantEventHandler",
+     "AsyncAzureOpenAI",
+     "AsyncClient",
+     "AsyncOpenAI",
+     "AsyncStream",
+     "Audio",
+     "AuthenticationError",
+     "AzureOpenAI",
+     "BadRequestError",
+     "BaseModel",
+     "ChatCompletion",
+     "Client",
+     "ConflictError",
+     "ContentFilterFinishReasonError",
+     "Customer",
+     "DEFAULT_CONNECTION_LIMITS",
+     "DEFAULT_MAX_RETRIES",
+     "DEFAULT_TIMEOUT",
+     "DefaultAsyncHttpxClient",
+     "DefaultHttpxClient",
+     "Deployment",
+     "Edit",
+     "Embedding",
+     "FineTuningJob",
+     "Image",
+     "InternalServerError",
+     "LengthFinishReasonError",
+     "Moderation",
+     "NOT_GIVEN",
+     "NoneType",
+     "NotFoundError",
+     "NotGiven",
+     "Omit",
+     "OpenAI",
+     "PermissionDeniedError",
+     "ProxiesTypes",
+     "RateLimitError",
+     "RequestOptions",
+     "Stream",
+     "Timeout",
+     "Transport",
+     "UnprocessableEntityError",
+     "VERSION",
+     "annotations",
+     "api_type",
+     "audio",
+     "azure_ad_token",
+     "azure_ad_token_provider",
+     "azure_endpoint",
+     "base_url",
+     "batches",
+     "beta",
+     "chat",
+     "completions",
+     "default_headers",
+     "default_query",
+     "embeddings",
+     "file_from_path",
+     "files",
+     "fine_tuning",
+     "http_client",
+     "images",
+     "lib",
+     "max_retries",
+     "models",
+     "moderations",
+     "override",
+     "pagination",
+     "project",
+     "pydantic_function_tool",
+     "resources",
+     "timeout",
+     "types"
+    ],
+    "removed": [
+     "Answer",
+     "Classification",
+     "InvalidRequestError",
+     "Optional",
+     "Search",
+     "api_base",
+     "api_key_path",
+     "api_requestor",
+     "api_resources",
+     "app_info",
+     "ca_bundle_path",
+     "debug",
+     "enable_telemetry",
+     "error",
+     "log",
+     "openai_object",
+     "openai_response",
+     "os",
+     "proxy",
+     "util",
+     "verify_ssl_certs"
+    ],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "AsyncBedrockOpenAI",
+     "AsyncComputerDriver",
+     "AsyncComputerToolset",
+     "BedrockOpenAI",
+     "CallFinishedEvent",
+     "ComputerDriver",
+     "ComputerToolset",
+     "DataResidency",
+     "DefaultAioHttpClient",
+     "DefaultAsyncHttpx2Client",
+     "DefaultHttpx2Client",
+     "HttpxBinaryResponseContent",
+     "InvalidWebhookSignatureError",
+     "OAuthError",
+     "ReconnectingEvent",
+     "ReconnectingOverrides",
+     "RetryEvent",
+     "WebSocketConnectionClosedError",
+     "WebSocketQueueFullError",
+     "admin",
+     "admin_api_key",
+     "auth",
+     "bedrock_token_provider",
+     "containers",
+     "content_provenance_checks",
+     "conversations",
+     "decisions",
+     "evals",
+     "live",
+     "not_given",
+     "omit",
+     "providers",
+     "pydantic_responses_function_tool",
+     "realtime",
+     "responses",
+     "safety",
+     "skills",
+     "uploads",
+     "vector_stores",
+     "videos",
+     "webhook_secret",
+     "webhooks"
+    ],
+    "removed": [
+     "pagination"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "langchain-core": {
+  "module": "langchain_core",
+  "eras": [
+   {
+    "name": "2023",
+    "packages": [
+     "langchain-core==0.1.4"
+    ],
+    "public_names": 1
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "langchain-core==0.3.28"
+    ],
+    "public_names": 3
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "langchain-core==1.9.6"
+    ],
+    "public_names": 4
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2023",
+    "to": "2024",
+    "added": [
+     "surface_langchain_beta_warnings",
+     "surface_langchain_deprecation_warnings"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [
+     "VERSION",
+     "version"
+    ],
+    "removed": [
+     "metadata"
+    ],
+    "behavioral_drift": true
+   }
+  ]
+ },
+ "celery": {
+  "module": "celery",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "celery==5.2.3"
+    ],
+    "public_names": 23
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "celery==5.4.0"
+    ],
+    "public_names": 23
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "celery==5.7.0"
+    ],
+    "public_names": 23
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": null
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": false
+   }
+  ]
+ },
+ "pillow": {
+  "module": "PIL",
+  "eras": [
+   {
+    "name": "2021",
+    "packages": [
+     "pillow==10.0.0"
+    ],
+    "public_names": 1
+   },
+   {
+    "name": "2024",
+    "packages": [
+     "pillow==11.0.0"
+    ],
+    "public_names": 2
+   },
+   {
+    "name": "2026",
+    "packages": [
+     "pillow==13.0.0"
+    ],
+    "public_names": 2
+   }
+  ],
+  "pairs": [
+   {
+    "from": "2021",
+    "to": "2024",
+    "added": [
+     "annotations"
+    ],
+    "removed": [],
+    "behavioral_drift": true
+   },
+   {
+    "from": "2024",
+    "to": "2026",
+    "added": [],
+    "removed": [],
+    "behavioral_drift": true
+   }
+  ]
+ }
+}

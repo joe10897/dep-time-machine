@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\title{Silent Drift: An Empirical Study of Behavioral Changes\\Across Python Package Versions}
+\author{Simon Wong\\\texttt{joe10897} \quad \textit{affiliation to confirm}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Static API-diff tools tell you what signatures changed between package
+versions. They cannot tell you what your code will \emph{do}
+differently. We measure behavioral drift directly: for each package we
+execute the same deterministic probe snippet under pinned versions from
+2021, 2024 and 2026 in isolated environments, and diff stdout, stderr,
+exit code and warnings. In a 21-package pilot ($\sim$140 probes), 14
+packages drifted and 11 drifted \emph{silently} --- no deprecation
+warning preceded the change. Across 110 sampled consecutive version
+pairs in 10 packages, 13.6\% drifted; patch releases never did
+(0/33), minor releases did at 21.7\%. Of 21 localized drifts, 11 were
+documented in changelogs, 8 vaguely, 2 not at all; none was warned.
+Static API-surface churn correlates only weakly with behavioral drift
+(Spearman $\rho=0.36$--$0.60$). All probes, era definitions and
+reports are open and reproducible with one command.
+\end{abstract}
+
+\section{Introduction}
+% From silent-drift-report.md Section 1; Mostafa et al. 27.7\% is Java.
+\section{Method}
+% Instrument, probes, eras, silent definition (report Section 2).
+\section{Results}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, symbolic x coords={Drifted,Silent drift,Fully stable},
+  xtick=data, ylabel={Packages}, ymin=0, ymax=16, nodes near coords]
+\addplot coordinates {(Drifted,14) (Silent drift,11) (Fully stable,7)};
+\end{axis}
+\end{tikzpicture}
+\caption{21 packages, 2021--2026 eras.}
+\end{figure}
+% RQ1--RQ4 tables from report Sections 3--4.
+\section{Related Work}
+% From related-work.md; BibTeX in references.bib.
+\section{Threats to Validity}
+% Report Section 6.
+\section{Reproducibility}
+Probes in \texttt{research/probes/}; \texttt{python research/reproduce\_all.py}
+reruns the pilot; structured data in \texttt{research/results.csv}.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

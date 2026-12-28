@@ -1,0 +1,88 @@
+{
+  "eras": [
+    {
+      "name": "v2_26_0",
+      "label": "requests 2.26.0",
+      "packages": [
+        "requests==2.26.0"
+      ]
+    },
+    {
+      "name": "v2_27_0",
+      "label": "requests 2.27.0",
+      "packages": [
+        "requests==2.27.0"
+      ]
+    },
+    {
+      "name": "v2_28_0",
+      "label": "requests 2.28.0",
+      "packages": [
+        "requests==2.28.0"
+      ]
+    },
+    {
+      "name": "v2_28_2",
+      "label": "requests 2.28.2",
+      "packages": [
+        "requests==2.28.2"
+      ]
+    },
+    {
+      "name": "v2_29_0",
+      "label": "requests 2.29.0",
+      "packages": [
+        "requests==2.29.0"
+      ]
+    },
+    {
+      "name": "v2_31_0",
+      "label": "requests 2.31.0",
+      "packages": [
+        "requests==2.31.0"
+      ]
+    },
+    {
+      "name": "v2_32_0",
+      "label": "requests 2.32.0",
+      "packages": [
+        "requests==2.32.0"
+      ]
+    },
+    {
+      "name": "v2_32_3",
+      "label": "requests 2.32.3",
+      "packages": [
+        "requests==2.32.3"
+      ]
+    },
+    {
+      "name": "v2_32_4",
+      "label": "requests 2.32.4",
+      "packages": [
+        "requests==2.32.4"
+      ]
+    },
+    {
+      "name": "v2_32_5",
+      "label": "requests 2.32.5",
+      "packages": [
+        "requests==2.32.5"
+      ]
+    },
+    {
+      "name": "v2_33_0",
+      "label": "requests 2.33.0",
+      "packages": [
+        "requests==2.33.0"
+      ]
+    },
+    {
+      "name": "v2_34_2",
+      "label": "requests 2.34.2",
+      "packages": [
+        "requests==2.34.2"
+      ]
+    }
+  ]
+}

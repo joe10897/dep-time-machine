@@ -1,0 +1,22 @@
+package,era_2021,era_2024,era_2026,drifted,silent,drift_type,notes
+pydantic,1.10.13,2.11.0,2.14.4,yes,partly,error-message;removal,validation messages; from_orm removed; settings moved
+requests,2.26.0,2.32.3,2.34.2,no,,none,
+click,8.0.3,8.1.7,8.5.1,yes,yes,error-message,unknown-option quotes in 8.4.0 unchangelogged
+flask,2.0.2,3.0.3,3.1.3,yes,yes,default,redirect Location absolute to relative (werkzeug 2.1)
+httpx,0.21.1,0.27.2,0.29.0,yes,yes,default,query space encoding flipped twice 0.24/0.28
+rich,10.16.1,13.9.4,15.0.0,no,,none,
+typer,0.4.0,0.15.1,0.30.1,yes,yes,rendering;error-message,help/error rendering and wording
+sqlalchemy,1.4.29,2.0.36,2.1.10,no,,none,
+pytest,6.2.5,8.3.4,9.2.0,yes,yes,error-message,raises mismatch reformatted 7.2 and 9.0
+urllib3,1.26.7,2.3.0,2.8.1,yes,yes,error-message,URL parse error message
+pyyaml,6.0,6.0.2,6.0.5,no,,installability,2021 uninstallable on Python 3.12
+numpy,1.26.0,2.1.3,2.5.5,yes,partly,default;removal,NEP 50; scalar repr; ndim>0 removal
+pandas,2.1.3,2.2.3,3.1.2,yes,yes,default;removal,string dtype object to str silent
+django,4.0,5.1.4,6.1.4,no,,none,
+fastapi,0.70.1,0.115.6,0.168.5,yes,inherited,error-message,422 shape inherited from pydantic
+redis,4.1.0,5.2.1,8.2.1,yes,yes,default,pool cap 2147483648 to 100
+boto3,1.20.26,1.35.90,1.45.8,no,,none,
+openai,0.11.5,1.58.1,3.76.1,yes,yes,error-message;default,missing-key message; model_dump fields
+langchain-core,0.1.4,0.3.28,1.9.6,yes,yes,parser-semantics,JSON parser swallow to raise
+celery,5.2.3,5.4.0,5.7.0,no,,installability,2021 crashes on Python 3.12
+pillow,10.0.0,11.0.0,13.0.0,yes,yes,rendering,default font bitmap to FreeType
