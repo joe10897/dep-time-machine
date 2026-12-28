@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "orjson 3.9.3 (earliest cp312; 2021 3.6.5 uninstallable on 3.12)", "packages": ["orjson==3.9.3"]},
+  {"name": "2024", "label": "orjson 3.10.13", "packages": ["orjson==3.10.13"]},
+  {"name": "2026", "label": "orjson 3.13.0", "packages": ["orjson==3.13.0"]}
+]}

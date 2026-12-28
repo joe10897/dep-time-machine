@@ -20,3 +20,13 @@ openai,0.11.5,1.58.1,3.76.1,yes,yes,error-message;default,missing-key message; m
 langchain-core,0.1.4,0.3.28,1.9.6,yes,yes,parser-semantics,JSON parser swallow to raise
 celery,5.2.3,5.4.0,5.7.0,no,,installability,2021 crashes on Python 3.12
 pillow,10.0.0,11.0.0,13.0.0,yes,yes,rendering,default font bitmap to FreeType
+aiohttp,3.9.0,3.11.11,3.14.5,no,,none,2021 3.8.1 uninstallable on Python 3.12; earliest cp312 substituted
+starlette,0.17.1,0.45.1,1.11.2,yes,partly,error-message,NoMatchFound message gained text silent; HTTP_422 constant renamed with deprecation warning
+uvicorn,0.16.0,0.34.0,0.58.0,yes,yes,default,forwarded_allow_ips default gained ::1
+cryptography,36.0.1,44.0.0,51.0.1,yes,partly,error-message,Fernet bad-key and PEM load errors reformatted; legacy ciphers warned as decrepit
+jinja2,3.0.3,3.1.5,3.1.6,no,,none,2021 era needs markupsafe==2.0.1 transitive pin; latest release 2025
+marshmallow,3.15.0,3.23.2,4.4.0,no,,installability,2021 3.14.1 crashes on Python 3.12 (distutils); load dict order hash-nondeterministic in old era sorted in probe
+attrs,21.4.0,24.3.0,26.1.0,yes,yes,error-message,Attribute repr in validator error gained alias; FrozenInstanceError gained message
+orjson,3.9.3,3.10.13,3.13.0,yes,yes,error-message,loads error message gained expected-a-string-key; 2021 uninstallable on 3.12
+psycopg,3.1.12,3.2.3,3.3.11,yes,yes,parser-semantics,Identifier.as_string(None) ValueError to quoted identifier; binary extra; 2021 binary uninstallable on 3.12
+matplotlib,3.7.3,3.10.0,3.11.2,yes,yes,rendering;default,prop_cycle hex to RGB tuples; text extent and rendered colours changed; transitive pyparsing/numpy warnings not counted

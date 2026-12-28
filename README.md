@@ -88,24 +88,25 @@ Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automa
 
 Static API diffs tell you what signatures changed. They cannot tell you
 what your code will *do* differently. So we measured behavior directly:
-~140 deterministic probe snippets executed under 2021 / 2024 / 2026 pins
-of 21 popular packages (pydantic, requests, click, flask, httpx, django,
-numpy, pandas, pytest, redis, openai, langchain-core, ...).
+~210 deterministic probe checks executed under 2021 / 2024 / 2026 pins
+of 31 popular packages (pydantic, requests, click, flask, httpx, django,
+numpy, pandas, pytest, redis, openai, langchain-core, aiohttp, starlette,
+uvicorn, cryptography, matplotlib, ...).
 
 ```mermaid
 xychart-beta
-    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    title "Silent Drift pilot: 31 packages, 2021 to 2026"
     x-axis ["Drifted", "Silent drift", "Fully stable"]
-    y-axis "Packages" 0 --> 16
-    bar [14, 11, 7]
+    y-axis "Packages" 0 --> 24
+    bar [21, 16, 10]
 ```
 
 ```mermaid
 xychart-beta
     title "Where the drift hides (packages)"
     x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
-    y-axis "Packages" 0 --> 8
-    bar [6, 6, 2, 3]
+    y-axis "Packages" 0 --> 12
+    bar [11, 10, 3, 10]
 ```
 
 ```mermaid
@@ -118,21 +119,23 @@ xychart-beta
 
 | Metric | Value |
 | --- | --- |
-| Packages measured | 21 |
-| Probes | ~140 |
-| Drifted / silent | 14 / 11 |
+| Packages measured | 31 |
+| Probe checks | ~210 |
+| Drifted / silent | 21 / 16 |
 | Localized drifts | 21 (11 documented, 8 vague, 2 undocumented, 0 warned) |
 | Multi-version drift rate | 13.6% (patch 0%, minor 21.7%) |
 | Static API prediction | Spearman rho 0.36-0.60 (weak) |
 
-**14 of 21 packages drifted; 11 drifted silently** — no deprecation
+**21 of 31 packages drifted; 16 drifted silently** — no deprecation
 warning preceded the change. Happy paths were uniformly stable; drift
 concentrated in error messages, defaults and rendering: redis's pool
 cap default went 2147483648 → 100, httpx flipped query-space encoding
 twice, pandas changed its default string dtype, langchain-core's JSON
-parser went from swallowing errors to raising. We localized 6 drifts to
-the exact introducing version and checked changelogs: 4 documented, 1
-vague, 1 absent — none warned.
+parser went from swallowing errors to raising, uvicorn's
+`forwarded_allow_ips` default gained `::1`, matplotlib's default colour
+cycle changed representation. We localized 21 drifts from the first
+batch to the exact introducing version and checked changelogs: 11
+documented, 8 vague, 2 absent — none warned.
 
 Full study, probes and per-package reports: [`research/`](research/)
 (report: [`research/silent-drift-report.md`](research/silent-drift-report.md)).

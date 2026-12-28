@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "aiohttp 3.9.0 (earliest stable cp312; 2021 3.8.1 uninstallable on 3.12)", "packages": ["aiohttp==3.9.0"]},
+  {"name": "2024", "label": "aiohttp 3.11.11", "packages": ["aiohttp==3.11.11"]},
+  {"name": "2026", "label": "aiohttp 3.14.5", "packages": ["aiohttp==3.14.5"]}
+]}

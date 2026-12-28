@@ -17,7 +17,7 @@ changelog), and how much lands in patch/minor releases?
   the eras files that pin the versions compared.
 - `pilot-*.md` — generated reports from pilot runs.
 
-## Pilot results (2026-12-27, 21 packages)
+## Pilot results (2026-12-27 to 2026-12-29, 31 packages)
 
 Eras are 2021 / 2024 / 2026 pins unless noted. "Silent" = no deprecation
 warning in the earlier era preceded the change. Full per-package reports
@@ -47,25 +47,46 @@ in `pilot-<pkg>.md`; exact-version localization in
 | langchain-core | 0.1.4† → 0.3.28 → 1.9.6 | JSON parser: swallow error → raise | silent |
 | celery | 5.2.3 → 5.4.0 → 5.7.0 | none 2024→2026; 2021 crashes on Python 3.12 | installability |
 | pillow | 10.0.0* → 11.0.0 → 13.0.0 | default font bitmap → FreeType, text metrics | silent |
+| aiohttp | 3.9.0* → 3.11.11 → 3.14.5 | none | — |
+| starlette | 0.17.1 → 0.45.1 → 1.11.2 | `NoMatchFound` gained a message; `HTTP_422_*` constant renamed | partly warned |
+| uvicorn | 0.16.0 → 0.34.0 → 0.58.0 | `forwarded_allow_ips` default gained `::1` | silent |
+| cryptography | 36.0.1 → 44.0.0 → 51.0.1 | Fernet bad-key / PEM load errors reformatted; legacy ciphers decrepit-warned | partly warned |
+| jinja2 | 3.0.3 → 3.1.5 → 3.1.6‡ | none | — |
+| marshmallow | 3.15.0§ → 3.23.2 → 4.4.0 | none within probe (see confound note) | installability |
+| attrs | 21.4.0 → 24.3.0 → 26.1.0 | validator error repr gained `alias=`; `FrozenInstanceError` gained a message | silent |
+| orjson | 3.9.3* → 3.10.13 → 3.13.0 | `loads` error message gained "expected a string key" | silent |
+| psycopg | 3.1.12* → 3.2.3 → 3.3.11 | `Identifier.as_string(None)`: `ValueError` → quoted identifier | silent |
+| matplotlib | 3.7.3* → 3.10.0 → 3.11.2 | `prop_cycle` hex → RGB tuples; text extent / rendered colours changed | silent |
 
 \* earliest release installable on Python 3.12. † first release year 2023.
+‡ latest release (2025); no 2026 release exists. § earliest release that
+runs on Python 3.12 (2021's 3.14.1 crashes importing `distutils`).
 
-**Headline: 14 of 21 packages drifted; 11 drifted silently.**
+Expansion confounds (2026-12-29 batch): jinja2's 2021 era needs an
+era-appropriate `markupsafe==2.0.1` pin; psycopg is probed via the
+`psycopg[binary]` extra (no system libpq); old marshmallow load-result
+dict ordering is hash-seed nondeterministic, so the probe sorts dicts
+(ordering drift is therefore not measured); matplotlib stderr carries
+transitive pyparsing/numpy deprecation warnings that are not counted
+as matplotlib drift, and numpy scalar-repr drift is converted away
+with `float()` since numpy is already counted separately.
+
+**Headline: 21 of 31 packages drifted; 16 drifted silently** (4 more partly warned, 1 inherited).
 
 ```mermaid
 xychart-beta
-    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    title "Silent Drift pilot: 31 packages, 2021 to 2026"
     x-axis ["Drifted", "Silent drift", "Fully stable"]
-    y-axis "Packages" 0 --> 16
-    bar [14, 11, 7]
+    y-axis "Packages" 0 --> 24
+    bar [21, 16, 10]
 ```
 
 ```mermaid
 xychart-beta
-    title "Where the drift hides (packages)"
-    x-axis ["Error messages", "Defaults & rendering", "Removed after warning", "Old release uninstallable"]
-    y-axis "Packages" 0 --> 8
-    bar [6, 6, 2, 3]
+    title "Where the drift hides (packages, overlapping)"
+    x-axis ["Error messages", "Defaults & rendering", "Removal", "2021 pin substituted/crashed"]
+    y-axis "Packages" 0 --> 12
+    bar [11, 10, 3, 10]
 ```
 
  Happy

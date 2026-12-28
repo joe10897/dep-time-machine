@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "jinja2 3.0.3 (+markupsafe 2.0.1 era pin)", "packages": ["jinja2==3.0.3", "markupsafe==2.0.1"]},
+  {"name": "2024", "label": "jinja2 3.1.5", "packages": ["jinja2==3.1.5"]},
+  {"name": "2026", "label": "jinja2 3.1.6 (latest; no 2026 release)", "packages": ["jinja2==3.1.6"]}
+]}

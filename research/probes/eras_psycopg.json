@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "psycopg 3.1.12 (earliest cp312 binary; 2021 3.0.7 binary uninstallable on 3.12)", "packages": ["psycopg[binary]==3.1.12"]},
+  {"name": "2024", "label": "psycopg 3.2.3", "packages": ["psycopg[binary]==3.2.3"]},
+  {"name": "2026", "label": "psycopg 3.3.11", "packages": ["psycopg[binary]==3.3.11"]}
+]}

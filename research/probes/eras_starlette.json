@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "starlette 0.17.1", "packages": ["starlette==0.17.1"]},
+  {"name": "2024", "label": "starlette 0.45.1", "packages": ["starlette==0.45.1"]},
+  {"name": "2026", "label": "starlette 1.11.2", "packages": ["starlette==1.11.2"]}
+]}

@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "cryptography 36.0.1", "packages": ["cryptography==36.0.1"]},
+  {"name": "2024", "label": "cryptography 44.0.0", "packages": ["cryptography==44.0.0"]},
+  {"name": "2026", "label": "cryptography 51.0.1", "packages": ["cryptography==51.0.1"]}
+]}

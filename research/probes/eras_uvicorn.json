@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "uvicorn 0.16.0", "packages": ["uvicorn==0.16.0"]},
+  {"name": "2024", "label": "uvicorn 0.34.0", "packages": ["uvicorn==0.34.0"]},
+  {"name": "2026", "label": "uvicorn 0.58.0", "packages": ["uvicorn==0.58.0"]}
+]}

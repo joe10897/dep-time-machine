@@ -1,0 +1,25 @@
+{
+  "eras": [
+    {
+      "name": "2021",
+      "label": "marshmallow 3.15.0 (earliest runnable on 3.12; 2021 3.14.1 crashes: distutils removed)",
+      "packages": [
+        "marshmallow==3.15.0"
+      ]
+    },
+    {
+      "name": "2024",
+      "label": "marshmallow 3.23.2",
+      "packages": [
+        "marshmallow==3.23.2"
+      ]
+    },
+    {
+      "name": "2026",
+      "label": "marshmallow 4.4.0",
+      "packages": [
+        "marshmallow==4.4.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"eras": [
+  {"name": "2021", "label": "matplotlib 3.7.3 (earliest cp312; 2021 3.5.1 uninstallable on 3.12)", "packages": ["matplotlib==3.7.3"]},
+  {"name": "2024", "label": "matplotlib 3.10.0", "packages": ["matplotlib==3.10.0"]},
+  {"name": "2026", "label": "matplotlib 3.11.2", "packages": ["matplotlib==3.11.2"]}
+]}
