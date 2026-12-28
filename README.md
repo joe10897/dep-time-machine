@@ -3,7 +3,7 @@
 [![Python >= 3.10](https://img.shields.io/badge/python-%3E%3D%203.10-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/dep-time-machine)](https://pypi.org/project/dep-time-machine/)
-[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-green)](https://github.com/joe10897/dep-time-machine)
+[![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-green)](https://github.com/joe10897/dep-time-machine)
 
 ![dep-time-machine — same code, three dependency eras, behaviour diff](https://raw.githubusercontent.com/joe10897/dep-time-machine/main/assets/hero.svg)
 
@@ -138,6 +138,19 @@ Full study, probes and per-package reports: [`research/`](research/)
 (report: [`research/silent-drift-report.md`](research/silent-drift-report.md)).
 Every row reproduces with one `uvx dep-time-machine run` command.
 
+## Bisect: which release broke it?
+
+```bash
+uvx dep-time-machine bisect --snippet probe.py --package click --from 8.1.7 --to 8.5.1
+# bisecting click 8.1.7..8.5.1: 14 releases
+#   8.3.1: same as 8.1.7
+#   8.4.0: changed
+# first changed release: click==8.4.0 (previous: 8.3.3)
+```
+
+Binary search over PyPI releases, venv-cached. Behaviour identity is
+normalized stdout + exit code (`--include-stderr` to count stderr).
+
 ## Install
 
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
@@ -202,6 +215,8 @@ dep-time-machine run --snippet my_snippet.py --eras my_eras.json
 | `--fail-on-diff` | Exit 1 if behaviour drifts between eras (CI mode; combine with `--normalize`) |
 | `--keep-venvs` | Keep the per-era venvs instead of deleting them (debugging) |
 | `--no-cache` | Do not reuse cached era venvs |
+| `--jobs N` | Run eras in parallel |
+| `--capture-result` | Also diff a `RESULT` variable defined by the snippet |
 | `--cache-dir PATH` | Cached era venvs directory (default `~/.cache/dep-time-machine/venvs`, or `$DEPTIME_CACHE_DIR`) |
 
 ## What you get per era
@@ -259,7 +274,7 @@ dep-time-machine/
 
 ## MVP scope
 
-This is v0.4.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, venv caching, stdlib only, no Docker. Python-version eras are deliberately out of scope for now.
+This is v0.5.0: three-era comparison over stdout/stderr/exit code, warnings summary, diff normalization, CI mode (`--fail-on-diff`), JSON + TOML era files, Markdown/JSON/HTML reports, venv caching, stdlib only, no Docker. Python-version eras are deliberately out of scope for now.
 
 ## For coding agents
 

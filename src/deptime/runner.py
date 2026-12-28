@@ -235,6 +235,7 @@ def run_era(
     keep_venv: bool = False,
     cache_dir: str | Path | None = None,
     use_cache: bool = True,
+    capture_result: bool = False,
 ) -> EraResult:
     """Run ``snippet`` under ``era``'s pinned packages. Returns an EraResult.
 
@@ -251,7 +252,7 @@ def run_era(
         hit = _cached_venv(cache_path, era.packages)
         if hit is not None:
             result.cached = True
-            return _run_snippet_in_venv(result, hit, snippet, timeout=timeout)
+            return _run_snippet_in_venv(result, hit, snippet, timeout=timeout, capture_result=capture_result)
     base = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="deptime-"))
     venv = base / f"venv-{era.name}"
     # Era names are validated in load_eras, but Era can also be built
@@ -318,14 +319,23 @@ def run_era(
                 pass  # caching is an optimisation; never fail the run for it
 
         # 5. Run the snippet.
-        return _run_snippet_in_venv(result, venv, snippet, timeout=timeout, python=python)
+        return _run_snippet_in_venv(result, venv, snippet, timeout=timeout, python=python, capture_result=capture_result)
     finally:
         if not keep_venv:
             shutil.rmtree(base, ignore_errors=True)
 
 
+_RESULT_WRAPPER = '''
+import runpy, sys
+ns = runpy.run_path(sys.argv[1], run_name="__main__")
+if "RESULT" in ns:
+    print("__DEPTIME_RESULT__", repr(ns["RESULT"]))
+'''
+
+
 def _run_snippet_in_venv(
-    result: EraResult, venv: Path, snippet: Path, *, timeout: float, python: Path | None = None
+    result: EraResult, venv: Path, snippet: Path, *, timeout: float,
+    python: Path | None = None, capture_result: bool = False,
 ) -> EraResult:
     """Run the snippet in an already-built venv and fill in the result.
 
@@ -342,9 +352,16 @@ def _run_snippet_in_venv(
         except (OSError, json.JSONDecodeError):
             pass
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    cmd = [str(python), "-W", "default", str(snippet.resolve())]
+    wrapper = None
+    if capture_result:
+        fd, wrapper = tempfile.mkstemp(suffix=".py", prefix="deptime-wrapper-")
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(_RESULT_WRAPPER)
+        cmd = [str(python), "-W", "default", wrapper, str(snippet.resolve())]
     start = time.monotonic()
     try:
-        proc = _run([str(python), "-W", "default", str(snippet.resolve())], timeout=timeout, env=env)
+        proc = _run(cmd, timeout=timeout, env=env)
         result.stdout, result.stderr, result.exit_code = proc.stdout, proc.stderr, proc.returncode
     except subprocess.TimeoutExpired as exc:
         result.timed_out = True
@@ -353,6 +370,11 @@ def _run_snippet_in_venv(
             exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
         ) or (f"snippet timed out after {timeout}s")
     result.duration_s = round(time.monotonic() - start, 2)
+    if wrapper:
+        try:
+            os.unlink(wrapper)
+        except OSError:
+            pass
     return result
 
 
@@ -365,12 +387,21 @@ def run_all(
     keep_venvs: bool = False,
     cache_dir: str | Path | None = None,
     use_cache: bool = True,
+    jobs: int = 1,
+    capture_result: bool = False,
 ) -> list[EraResult]:
-    """Run the snippet under every era, in order. Failures are recorded, not raised."""
-    return [
-        run_era(
+    """Run the snippet under every era, in era order. Failures are
+    recorded, not raised. ``jobs > 1`` runs eras in parallel threads
+    (subprocess-bound work); result order is preserved."""
+    def one(era: Era) -> EraResult:
+        return run_era(
             era, snippet, timeout=timeout, install_timeout=install_timeout,
             keep_venv=keep_venvs, cache_dir=cache_dir, use_cache=use_cache,
+            capture_result=capture_result,
         )
-        for era in eras
-    ]
+    if jobs <= 1 or len(eras) <= 1:
+        return [one(era) for era in eras]
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=min(jobs, len(eras))) as pool:
+        return list(pool.map(one, eras))

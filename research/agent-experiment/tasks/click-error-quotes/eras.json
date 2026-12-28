@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "click==8.1.7"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "click==8.5.1"
+      ]
+    }
+  ]
+}

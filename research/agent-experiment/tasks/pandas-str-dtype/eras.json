@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "pandas==2.2.3"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "pandas==3.1.2"
+      ]
+    }
+  ]
+}

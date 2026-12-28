@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "pillow==10.0.0"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "pillow==11.0.0"
+      ]
+    }
+  ]
+}

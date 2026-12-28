@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "httpx==0.27.2"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "httpx==0.29.0"
+      ]
+    }
+  ]
+}

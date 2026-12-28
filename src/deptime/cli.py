@@ -44,7 +44,20 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Exit 1 if behaviour drifts between eras (CI mode). Combine with --normalize to ignore noise.",
     )
+    run.add_argument("--capture-result", action="store_true", help="Also capture a RESULT variable defined by the snippet (repr diffed like stdout).")
+    run.add_argument("--jobs", type=int, default=1, help="Run eras in parallel (default: 1).")
     run.add_argument("-q", "--quiet", action="store_true", help="Print only the summary, warnings and diffs.")
+
+    bisect = sub.add_parser("bisect", help="Find the exact release where behaviour changed.")
+    bisect.add_argument("--snippet", required=True, help="Python file to run under each candidate version.")
+    bisect.add_argument("--package", required=True, help="Package to bisect, e.g. click.")
+    bisect.add_argument("--from", dest="good", required=True, help="Version with the old behaviour.")
+    bisect.add_argument("--to", dest="bad", required=True, help="Version with the new behaviour.")
+    bisect.add_argument("--pin", action="append", default=[], help="Extra pin for every era, e.g. werkzeug==2.0.3 (repeatable).")
+    bisect.add_argument("--timeout", type=float, default=60.0, help="Seconds per snippet run (default: 60).")
+    bisect.add_argument("--cache-dir", help="Directory for cached era venvs.")
+    bisect.add_argument("--json", dest="json_out", help="Also write the bisect result (JSON) to this path.")
+    bisect.add_argument("--include-stderr", action="store_true", help="Treat stderr changes as behaviour change (default: stdout + exit code only).")
     return p
 
 
@@ -61,7 +74,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     print(f"Running {args.snippet} under {len(eras)} era(s): {', '.join(e.display for e in eras)}")
     results = run_all(
         eras, args.snippet, timeout=args.timeout, install_timeout=args.install_timeout, keep_venvs=args.keep_venvs,
-        cache_dir=args.cache_dir, use_cache=not args.no_cache
+        cache_dir=args.cache_dir, use_cache=not args.no_cache, jobs=args.jobs, capture_result=args.capture_result
     )
 
     failed = [r for r in results if not r.install_ok]
@@ -100,10 +113,28 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_bisect(args) -> int:
+    from .bisect import bisect_drift
+
+    try:
+        result = bisect_drift(
+            args.snippet, args.package, args.good, args.bad,
+            extra_pins=args.pin, timeout=args.timeout, cache_dir=args.cache_dir, include_stderr=args.include_stderr,
+        )
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     if args.command == "run":
         return _cmd_run(args)
+    if args.command == "bisect":
+        return _cmd_bisect(args)
     return 2
 
 

@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "pytest==6.2.5"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "pytest==8.3.4"
+      ]
+    }
+  ]
+}

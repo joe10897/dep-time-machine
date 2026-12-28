@@ -230,6 +230,15 @@ def test_venv_cache_key_and_hit():
         assert _cached_venv(cache, ["a==1"]) == venv
 
 
+def test_bisect_version_key_and_behaviour():
+    from deptime.bisect import _behaviour, _version_key
+    assert sorted(["8.10.0", "8.9.0", "8.10.1"], key=_version_key) == ["8.9.0", "8.10.0", "8.10.1"]
+    r = EraResult(era="x", packages_requested=[], stdout="a", stderr="warn", exit_code=0)
+    r2 = EraResult(era="y", packages_requested=[], stdout="a", stderr="", exit_code=0)
+    assert _behaviour(r) == _behaviour(r2)  # stderr ignored by default
+    assert _behaviour(r, True) != _behaviour(r2, True)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

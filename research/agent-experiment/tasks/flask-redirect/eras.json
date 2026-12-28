@@ -1,0 +1,17 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "flask==2.0.2",
+        "werkzeug==2.0.3"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "flask==3.0.3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "redis==5.2.1"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "redis==8.2.1"
+      ]
+    }
+  ]
+}

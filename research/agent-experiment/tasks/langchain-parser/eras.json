@@ -1,0 +1,16 @@
+{
+  "eras": [
+    {
+      "name": "old",
+      "packages": [
+        "langchain-core==0.1.4"
+      ]
+    },
+    {
+      "name": "new",
+      "packages": [
+        "langchain-core==0.3.28"
+      ]
+    }
+  ]
+}
