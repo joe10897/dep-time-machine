@@ -4,4 +4,4 @@ def parse_llm_output(text):
     result = JsonOutputParser().parse(text)
     if isinstance(result, dict):
         return result
-    return {"raw": result}
+    return {"raw": text}
