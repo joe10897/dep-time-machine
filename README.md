@@ -84,6 +84,35 @@ dep-time-machine run --snippet examples/demo_migration.py --eras examples/eras.j
 
 Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automatically; dep-time-machine is the check before and after — run the same snippet under both eras and diff stdout, stderr, and exit codes to see what the rewrite actually changed.
 
+## Silent Drift: we measured 21 popular packages
+
+Static API diffs tell you what signatures changed. They cannot tell you
+what your code will *do* differently. So we measured behavior directly:
+~140 deterministic probe snippets executed under 2021 / 2024 / 2026 pins
+of 21 popular packages (pydantic, requests, click, flask, httpx, django,
+numpy, pandas, pytest, redis, openai, langchain-core, ...).
+
+```mermaid
+xychart-beta
+    title "Silent Drift pilot: 21 packages, 2021 to 2026"
+    x-axis ["Drifted", "Silent drift", "Fully stable"]
+    y-axis "Packages" 0 --> 16
+    bar [14, 11, 7]
+```
+
+**14 of 21 packages drifted; 11 drifted silently** — no deprecation
+warning preceded the change. Happy paths were uniformly stable; drift
+concentrated in error messages, defaults and rendering: redis's pool
+cap default went 2147483648 → 100, httpx flipped query-space encoding
+twice, pandas changed its default string dtype, langchain-core's JSON
+parser went from swallowing errors to raising. We localized 6 drifts to
+the exact introducing version and checked changelogs: 4 documented, 1
+vague, 1 absent — none warned.
+
+Full study, probes and per-package reports: [`research/`](research/)
+(report: [`research/silent-drift-report.md`](research/silent-drift-report.md)).
+Every row reproduces with one `uvx dep-time-machine run` command.
+
 ## Install
 
 Requires Python ≥ 3.10. No runtime dependencies beyond the standard library.
@@ -220,7 +249,7 @@ Good places to start:
 - **New demo eras** — `requests`, `click`, `numpy`, `sqlalchemy`… a small snippet plus an eras file is a complete contribution
 - **Venv caching + parallel eras** — the biggest speed win left on the roadmap
 - **Python-version eras** — run eras under different interpreters, not just different packages
-- **Return-value capture, HTML reports, pairwise diffs**
+- **Return-value capture, pairwise diffs**
 - **Docs, translations, and bug reports** — a clear reproduction snippet is gold here
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup (two commands), how to run the tests, and what a good PR looks like. Not sure where to begin? Open an issue and say hello — we'll find you a first task together.
