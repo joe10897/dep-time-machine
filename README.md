@@ -84,7 +84,7 @@ dep-time-machine run --snippet examples/demo_migration.py --eras examples/eras.j
 
 Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automatically; dep-time-machine is the check before and after — run the same snippet under both eras and diff stdout, stderr, and exit codes to see what the rewrite actually changed.
 
-## Silent Drift: we measured 21 popular packages
+## Silent Drift: we measured 31 popular packages
 
 Static API diffs tell you what signatures changed. They cannot tell you
 what your code will *do* differently. So we measured behavior directly:
