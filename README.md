@@ -84,7 +84,7 @@ dep-time-machine run --snippet examples/demo_migration.py --eras examples/eras.j
 
 Pairing note: a tool like `bump-pydantic` can rewrite v1 code to v2 style automatically; dep-time-machine is the check before and after — run the same snippet under both eras and diff stdout, stderr, and exit codes to see what the rewrite actually changed.
 
-## Silent Drift: we measured 31 popular packages
+## Silent Drift: we measured 21 popular packages
 
 Static API diffs tell you what signatures changed. They cannot tell you
 what your code will *do* differently. So we measured behavior directly:
@@ -137,6 +137,7 @@ cycle changed representation. We localized 21 drifts from the first
 batch to the exact introducing version and checked changelogs: 11
 documented, 8 vague, 2 absent — none warned.
 
+Slide summary (6 pages): [`research/silent-drift-carousel.pdf`](research/silent-drift-carousel.pdf).
 Full study, probes and per-package reports: [`research/`](research/)
 (report: [`research/silent-drift-report.md`](research/silent-drift-report.md)).
 Every row reproduces with one `uvx dep-time-machine run` command.
